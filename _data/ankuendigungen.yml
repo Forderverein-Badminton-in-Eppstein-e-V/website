@@ -14,6 +14,13 @@
 #   einer Textstelle springen: URL + "#:~:text=<eindeutiger Text>" (Komma,
 #   Bindestrich und & im Text müssen als %2C, %2D bzw. %26 kodiert sein).
 
+- bis: 2026-12-12
+  tage: "12."
+  monat: "Dez 2026"
+  titel: "Weihnachtsfeier der Abteilung"
+  info: "18:30 Uhr im Vereinsrestaurant „Ebbes“"
+  link_url: "https://www.tsv-eppstein.de/html/ve/ve-aktuelles-detail.php?content_id=49"
+
 - bis: 2026-12-17
   tage: "17."
   monat: "Dez 2026"
