@@ -1,0 +1,47 @@
+{% comment %}
+  "Aktuelles"-Bereich der Startseite: cremefarbene Box (Inhaltsbreite)
+  unter Willkommenstext + Trainingszeiten. Links die Termin-Karten aus _data/ankuendigungen.yml (nur nicht abgelaufene, siehe
+  "bis"), rechts die neuesten News. Gibt es keinen aktiven Termin, nehmen die
+  News die volle Breite ein.
+{% endcomment %}
+{% assign heute = site.time | date: "%Y-%m-%d" %}
+{% assign termine_aktiv = 0 %}
+{% for n in site.data.ankuendigungen %}
+{% assign bis = n.bis | date: "%Y-%m-%d" %}
+{% if heute <= bis %}{% assign termine_aktiv = termine_aktiv | plus: 1 %}{% endif %}
+{% endfor %}
+{% assign neueste_news = site.posts | slice: 0, 3 %}
+{% if termine_aktiv > 0 or neueste_news.size > 0 %}
+<div class="container">
+<section class="aktuelles" aria-label="Aktuelles">
+  <div class="aktuelles-grid{% if termine_aktiv == 0 %} aktuelles-grid--nur-news{% endif %}">
+    {% if termine_aktiv > 0 %}
+    <div class="aktuelles-spalte">
+      <div class="aktuelles-kopf">
+        <h2>Termine</h2>
+      </div>
+      {% include ankuendigungen.html %}
+    </div>
+    {% endif %}
+    {% if neueste_news.size > 0 %}
+    <div class="aktuelles-spalte">
+      <div class="aktuelles-kopf">
+        <h2>Aus dem Spielbetrieb</h2>
+        <a href="/news.html">Alle News</a>
+      </div>
+      <ul class="news-teaser">
+        {% for post in neueste_news %}
+        <li>
+          <a class="news-teaser-karte" href="{{ post.url }}">
+            <span class="news-teaser-titel">{{ post.title }}</span>
+            <span class="news-teaser-datum">{{ post.date | date: "%d.%m.%Y" }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+</div>
+{% endif %}

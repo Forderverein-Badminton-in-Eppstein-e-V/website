@@ -1099,58 +1099,6 @@ button:focus-visible {
   margin-bottom: 0.7rem;
 }
 
-/* Kompakte Mini-Liste für den News-Teaser auf der Startseite:
-   nur Datum + Titel pro Zeile, Datum links. */
-.news-mini-liste {
-  list-style: none;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.news-mini-item {
-  display: flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  border-bottom: 1px dashed #d9e2d6;
-  padding-bottom: 0.6rem;
-}
-
-.news-mini-item:last-child {
-  border-bottom: none;
-}
-
-.news-mini-datum {
-  flex: 0 0 auto;
-  min-width: 5.4rem;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
-  color: var(--ink-soft);
-}
-
-.news-mini-liste a {
-  color: var(--court);
-  font-weight: 600;
-}
-
-.news-mini-liste a:hover {
-  color: var(--accent-dark);
-}
-
-@media (max-width: 420px) {
-  .news-mini-item {
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .news-mini-datum {
-    min-width: 0;
-  }
-}
-
 .site-footer {
   background: var(--court-dark);
   color: #cfe0d3;
@@ -1201,109 +1149,183 @@ button:focus-visible {
   gap: 0.5rem;
 }
 
-/* -------------------- Termin-Karten (Startseite, über "Willkommen") --------------------
-   Daten in _data/ankuendigungen.yml, Markup in _includes/ankuendigungen.html. */
+/* -------------------- "Aktuelles" (Startseite, cremefarbene Box) --------------------
+   Markup in _includes/aktuelles.html, sitzt zwischen dem oberen Teil
+   (Willkommen + Trainingszeiten) und dem Rest der Startseite. Links
+   Termin-Karten (_data/ankuendigungen.yml, _includes/ankuendigungen.html),
+   rechts die neuesten News. Ohne aktiven Termin nehmen die News die volle
+   Breite ein. */
+.aktuelles {
+  background: var(--line);
+  border-radius: 8px;
+  padding: 2.2rem 2.4rem;
+}
+
+@media (max-width: 600px) {
+  .aktuelles {
+    padding: 1.6rem 1.2rem;
+  }
+}
+
+.aktuelles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.aktuelles-grid--nur-news {
+  grid-template-columns: 1fr;
+}
+
+.aktuelles-kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.aktuelles-kopf h2 {
+  margin: 0;
+}
+
+.aktuelles-kopf a {
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 780px) {
+  .aktuelles-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Termin-Karten: flach und waagerecht - links goldenes Datumsfeld,
+   rechts Titel + eine Info-Zeile mit Link. Bleibt auch bei 2-3 Terminen kurz. */
 .events {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  margin-bottom: 2.2rem;
+  gap: 0.6rem;
 }
 
 .event {
   display: flex;
   align-items: stretch;
-  background: var(--court);
-  color: #fff;
-  border-radius: var(--radius);
+  border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 2px 10px rgba(25, 60, 112, 0.18);
+  background: var(--court-dark);
+  color: #fff;
 }
 
-.event-date {
-  flex: 0 0 7.2rem;
+.event p {
+  margin: 0;
+}
+
+.event .event-date {
+  flex: 0 0 5.4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.15rem;
-  padding: 0.9rem 0.6rem;
+  padding: 0.5rem 0.4rem;
   background: var(--accent);
   color: var(--court-dark);
-  text-align: center;
   font-family: var(--font-display);
+  text-align: center;
+  line-height: 1.15;
 }
 
 .event-days {
-  font-size: 1.45rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  line-height: 1.1;
 }
 
 .event-month {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 .event-body {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.15rem;
-  padding: 0.85rem 1.1rem;
-  min-width: 0;
+  padding: 0.6rem 1rem;
 }
 
-.event-label {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.72rem;
-  color: var(--accent);
+.event .event-title {
+  color: #fff;
+  font-size: 1.05rem;
+  margin: 0 0 0.1rem;
 }
 
-.event-title {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.25;
-}
-
-.event-info {
-  font-size: 0.9rem;
+.event .event-info {
+  font-size: 0.88rem;
   color: #dfe6f1;
 }
 
-.event .event-more {
-  display: flex;
-  align-items: center;
-  padding: 0 1.2rem;
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.85rem;
+.event a.event-more {
   color: var(--accent);
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 0.2em;
-  white-space: nowrap;
+  text-underline-offset: 2px;
 }
 
-.event .event-more:hover,
-.event .event-more:focus-visible {
+.event a.event-more:hover,
+.event a.event-more:focus-visible {
   color: #fff;
 }
 
-@media (max-width: 480px) {
-  .event-date {
-    flex-basis: 5.4rem;
-  }
+/* News-Teaser: weiße Karten auf dem cremefarbenen Streifen, ganze Karte ist der Link */
+.news-teaser {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
 
-  .event-days {
-    font-size: 1.15rem;
-  }
+a.news-teaser-karte {
+  display: block;
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 0.9rem 1.3rem;
+  color: var(--ink);
+  border-left: 4px solid transparent;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
 
-  .event .event-more {
-    padding: 0 0.8rem;
+a.news-teaser-karte:hover,
+a.news-teaser-karte:focus-visible {
+  border-left-color: var(--accent);
+  box-shadow: 0 3px 12px rgba(25, 60, 112, 0.1);
+  color: var(--ink);
+}
+
+.news-teaser-titel {
+  display: block;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--court-dark);
+  line-height: 1.3;
+}
+
+.news-teaser-datum {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.news-teaser-karte {
+    transition: none;
   }
 }

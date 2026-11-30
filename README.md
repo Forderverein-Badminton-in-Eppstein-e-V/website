@@ -33,7 +33,8 @@ automatisch von GitHub aus den Quelldateien zu fertigem HTML gebaut (siehe
 │   ├── header.html             ← Topbar + Logo + Navigation (Liquid-Schleife über _data/nav.yml)
 │   ├── footer.html              ← Vereinsinfos + rechtliche Links
 │   ├── sidebar-trainingszeiten.html  ← Trainingszeiten-Box (Modul für Sidebar)
-│   ├── ankuendigungen.html     ← Termin-Karten auf der Startseite (aus _data/ankuendigungen.yml)
+│   ├── aktuelles.html          ← Startseiten-Box "Termine + News"
+│   ├── ankuendigungen.html     ← Termin-Karten darin (aus _data/ankuendigungen.yml)
 │   └── schema-sportsclub.html  ← strukturierte Daten (JSON-LD, schema.org/SportsClub)
 ├── _data/
 │   ├── nav.yml                 ← Navigationsstruktur (an EINER Stelle pflegen)
@@ -269,16 +270,23 @@ Datenquelle: `_data/sponsoren.yml` – ein Eintrag pro Sponsor (`name`,
 `logo`-Dateiname, optional `website`). Logo-Datei nach
 `assets/img/site/` hochladen, dann eintragen.
 
-### Termin-Ankündigungen (Startseite)
+### Termine & News auf der Startseite ("Aktuelles")
 
-Datenquelle: `_data/ankuendigungen.yml`, Ausgabe über
-`_includes/ankuendigungen.html` als Karten oben in der Inhaltsspalte der
-Startseite (direkt unter dem Hero, vor "Willkommen bei uns!"). Gedacht für
-Termine, die wir selbst ausrichten (Jugendturnier, Stadtmeisterschaft …).
-Pro Eintrag: `bis` (Datum, danach wird die Karte beim nächsten Build
-ausgeblendet), `tage` + `monat` (Kalenderblatt links), `label`, `titel`,
-`info` und optional `link_url`. Nur "Infos" ist verlinkt; externe URLs
-öffnen in neuem Fenster (mit Extern-Symbol), interne Pfade root-relativ.
+Unter Willkommenstext + Trainingszeiten steht eine cremefarbene Box
+(`_includes/aktuelles.html`): links die Termin-Karten, rechts die 3
+neuesten News (Titel + Datum). Gibt es keinen aktiven Termin, nehmen die
+News die volle Breite ein.
+
+Termine: Datenquelle `_data/ankuendigungen.yml`, Karten-Markup in
+`_includes/ankuendigungen.html`. Gedacht für Termine, die wir selbst
+ausrichten (Jugendturnier, Stadtmeisterschaft …). Pro Eintrag: `bis`
+(Datum, danach wird die Karte beim nächsten Build ausgeblendet), `tage` +
+`monat` (goldenes Datumsfeld links, Monat kurz wie "Apr 2027"), `titel`,
+`info` (eine kurze Zeile) und optional `link_url`. Die Karten sind bewusst
+flach gehalten, damit auch 2–3 Termine nicht zu lang werden – Texte kurz
+halten, Details stehen auf der verlinkten Seite. Nur "Infos" ist
+verlinkt; externe URLs öffnen in neuem Fenster (mit Extern-Symbol),
+interne Pfade root-relativ.
 Wichtig: Das Ausblenden passiert nur beim Build – nach Ablauf eines
 Termins wird die Karte also erst mit dem nächsten Push entfernt.
 

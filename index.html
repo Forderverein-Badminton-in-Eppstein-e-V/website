@@ -21,7 +21,6 @@ hero_cta_text: "Jetzt Kontakt aufnehmen"
 <div class="container page-body">
   <div class="layout">
     <div>
-      {% include ankuendigungen.html %}
       <h2>Willkommen bei uns!</h2>
       <p>
         Seit {{ site.verein.gegruendet }} schlagen wir in der Isenachsporthalle in
@@ -43,66 +42,51 @@ hero_cta_text: "Jetzt Kontakt aufnehmen"
         Fürs Kinder- und Jugendtraining meldet euch vorab kurz über den
         <a href="/kontakt.html">Kontakt</a>, da die Plätze begrenzt sind.
       </p>
-
-      {% assign neueste_news = site.posts | slice: 0, 4 %}
-      {% if neueste_news.size > 0 %}
-      <hr class="court-divider">
-
-      <h2>News</h2>
-      <ul class="news-mini-liste">
-        {% for post in neueste_news %}
-        <li class="news-mini-item">
-          <span class="news-mini-datum">{{ post.date | date: "%d.%m.%Y" }}</span>
-          <a href="{{ post.url }}">{{ post.title }}</a>
-        </li>
-        {% endfor %}
-      </ul>
-      <p><a class="btn btn-outline" style="color:var(--court); border-color: var(--court);" href="/news.html">Alle News
-          ansehen</a></p>
-      {% endif %}
-
-      <hr class="court-divider">
-
-      <h2>Neu hier?</h2>
-      <p>Die wichtigsten Anlaufstellen auf einen Blick:</p>
-      <div class="nav-cards">
-        <a class="nav-card" href="/ueber-uns-faq.html">
-          <strong>Training ausprobieren</strong>
-          <span>Wie ein Einstieg abläuft, was du brauchst und ab welchem Alter Kinder mitmachen können.</span>
-        </a>
-        <a class="nav-card" href="/ueber-uns.html">
-          <strong>Über uns</strong>
-          <span>Wer wir sind, wie alles begann, und was Badminton als Sport ausmacht.</span>
-        </a>
-        <a class="nav-card" href="/galerie.html">
-          <strong>Turniere &amp; Bilder</strong>
-          <span>Impressionen von Stadtmeisterschaft, Länderspielen und mehr.</span>
-        </a>
-        <a class="nav-card" href="/kontakt.html">
-          <strong>Kontakt</strong>
-          <span>Formular oder E-Mail – wir melden uns zeitnah zurück.</span>
-        </a>
-      </div>
-
-      <hr class="court-divider">
-
-      <h2>Strohhutfest &ndash; Frankenthal</h2>
-      <p>Jedes Jahr ein tolles Event – hier ein paar Eindrücke:</p>
-      <div class="gallery-grid">
-        <a href="/assets/img/gallery/strohhutfest/shf-17.webp">
-          <img src="/assets/img/gallery/strohhutfest/shf-17.webp" alt="Zwei gut gelaunte Helfer in TSV-Schürzen am Grill unseres Strohhutfest-Stands" loading="lazy">
-        </a>
-        <a href="/assets/img/gallery/strohhutfest/shf-23.webp">
-          <img src="/assets/img/gallery/strohhutfest/shf-23.webp" alt="Anstoßen mit Gästen an der Theke unseres Strohhutfest-Stands" loading="lazy">
-        </a>
-        <a href="/assets/img/gallery/strohhutfest/shf-29.webp">
-          <img src="/assets/img/gallery/strohhutfest/shf-29.webp" alt="Helferteam in Vereinstrikots und Strohhüten hinter der Theke" loading="lazy">
-        </a>
-      </div>
-      <p><a class="btn btn-outline" style="color:var(--court); border-color: var(--court);"
-          href="/galerie-strohhutfest.html">Alle Bilder zum Strohhutfest ansehen</a></p>
     </div>
 
     {% include sidebar-trainingszeiten.html %}
   </div>
+</div>
+
+{% include aktuelles.html %}
+
+<div class="container page-body">
+  <h2>Neu hier?</h2>
+  <p>Die wichtigsten Anlaufstellen auf einen Blick:</p>
+  <div class="nav-cards">
+    <a class="nav-card" href="/ueber-uns-faq.html">
+      <strong>Training ausprobieren</strong>
+      <span>Wie ein Einstieg abläuft, was du brauchst und ab welchem Alter Kinder mitmachen können.</span>
+    </a>
+    <a class="nav-card" href="/ueber-uns.html">
+      <strong>Über uns</strong>
+      <span>Wer wir sind, wie alles begann, und was Badminton als Sport ausmacht.</span>
+    </a>
+    <a class="nav-card" href="/galerie.html">
+      <strong>Turniere &amp; Bilder</strong>
+      <span>Impressionen von Stadtmeisterschaft, Länderspielen und mehr.</span>
+    </a>
+    <a class="nav-card" href="/kontakt.html">
+      <strong>Kontakt</strong>
+      <span>Formular oder E-Mail – wir melden uns zeitnah zurück.</span>
+    </a>
+  </div>
+
+  <hr class="court-divider">
+
+  <h2>Strohhutfest &ndash; Frankenthal</h2>
+  <p>Jedes Jahr ein tolles Event – hier ein paar Eindrücke:</p>
+  <div class="gallery-grid">
+    <a href="/assets/img/gallery/strohhutfest/shf-17.webp">
+      <img src="/assets/img/gallery/strohhutfest/shf-17.webp" alt="Zwei gut gelaunte Helfer in TSV-Schürzen am Grill unseres Strohhutfest-Stands" loading="lazy">
+    </a>
+    <a href="/assets/img/gallery/strohhutfest/shf-23.webp">
+      <img src="/assets/img/gallery/strohhutfest/shf-23.webp" alt="Anstoßen mit Gästen an der Theke unseres Strohhutfest-Stands" loading="lazy">
+    </a>
+    <a href="/assets/img/gallery/strohhutfest/shf-29.webp">
+      <img src="/assets/img/gallery/strohhutfest/shf-29.webp" alt="Helferteam in Vereinstrikots und Strohhüten hinter der Theke" loading="lazy">
+    </a>
+  </div>
+  <p><a class="btn btn-outline" style="color:var(--court); border-color: var(--court);"
+      href="/galerie-strohhutfest.html">Alle Bilder zum Strohhutfest ansehen</a></p>
 </div>

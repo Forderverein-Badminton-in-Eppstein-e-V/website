@@ -3,6 +3,9 @@
 # ausrichten. Ausgabe über _includes/ankuendigungen.html.
 #
 # - Beliebig viele Einträge, sie erscheinen in dieser Reihenfolge untereinander.
+# - Karte bewusst kompakt: "tage" + "monat" (kurz, z. B. "Apr 2027") im
+#   Datumsfeld, daneben "titel" und eine Zeile "info" mit dem Link "Infos".
+#   Beide Texte kurz halten, Details stehen auf der verlinkten Seite.
 # - "bis": Ab dem Tag danach wird der Eintrag beim nächsten Build
 #   automatisch ausgeblendet (alte Einträge dürfen also stehen bleiben).
 # - "link_url": extern (https://...) öffnet in neuem Fenster mit
@@ -13,17 +16,15 @@
 
 - bis: 2027-04-18
   tage: "17.–18."
-  monat: "April 2027"
-  label: "Jugendturnier bei uns"
-  titel: "1. Verbandsrangliste U17 &amp; U19"
-  info: "Isenachsporthalle Frankenthal · ab 10 Uhr · Zuschauer willkommen"
+  monat: "Apr 2027"
+  titel: "Jugendturnier U17 &amp; U19"
+  info: "1. Verbandsrangliste in der Isenachsporthalle"
   link_url: "https://badminton-rlp.de/spielbetrieb/turniere/verbandsturniere-u19#:~:text=17./18.04.2027"
 
 # Beispiel für einen weiteren Eintrag (zum Aktivieren "#" entfernen):
 # - bis: 2027-06-20
 #   tage: "19.–20."
-#   monat: "Juni 2027"
-#   label: "Turnier bei uns"
-#   titel: "Frankenthaler Stadtmeisterschaft"
-#   info: "Isenachsporthalle Frankenthal"
+#   monat: "Jun 2027"
+#   titel: "Stadtmeisterschaft"
+#   info: "Offenes Turnier in der Isenachsporthalle"
 #   link_url: "/spielbetrieb-turniere.html"
