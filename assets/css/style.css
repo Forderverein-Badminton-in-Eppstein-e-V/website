@@ -1202,8 +1202,7 @@ button:focus-visible {
 }
 
 /* -------------------- Termin-Karten (Startseite, über "Willkommen") --------------------
-   Gesteuert über "ankuendigungen:" im Front Matter (siehe index.html),
-   Markup in _includes/ankuendigungen.html. Ganze Karte ist der Link. */
+   Daten in _data/ankuendigungen.yml, Markup in _includes/ankuendigungen.html. */
 .events {
   display: flex;
   flex-direction: column;

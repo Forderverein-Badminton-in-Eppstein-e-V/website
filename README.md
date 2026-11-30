@@ -33,11 +33,13 @@ automatisch von GitHub aus den Quelldateien zu fertigem HTML gebaut (siehe
 │   ├── header.html             ← Topbar + Logo + Navigation (Liquid-Schleife über _data/nav.yml)
 │   ├── footer.html              ← Vereinsinfos + rechtliche Links
 │   ├── sidebar-trainingszeiten.html  ← Trainingszeiten-Box (Modul für Sidebar)
+│   ├── ankuendigungen.html     ← Termin-Karten auf der Startseite (aus _data/ankuendigungen.yml)
 │   └── schema-sportsclub.html  ← strukturierte Daten (JSON-LD, schema.org/SportsClub)
 ├── _data/
 │   ├── nav.yml                 ← Navigationsstruktur (an EINER Stelle pflegen)
 │   ├── mannschaften.yml        ← Mannschaftsdaten (Liga, Links, Kader)
 │   ├── sponsoren.yml           ← Sponsoren-Liste
+│   ├── ankuendigungen.yml      ← Termin-Ankündigungen auf der Startseite (z. B. eigene Turniere)
 │   └── gallery.yml             ← Bild-Daten für die Galerie-Seiten
 ├── _config.yml                 ← Jekyll-Konfiguration (Plugins, Vereins-Kennzahlen, SEO)
 ├── _posts/
@@ -266,6 +268,19 @@ PHP-Server voraussetzen, den GitHub Pages nicht bietet).
 Datenquelle: `_data/sponsoren.yml` – ein Eintrag pro Sponsor (`name`,
 `logo`-Dateiname, optional `website`). Logo-Datei nach
 `assets/img/site/` hochladen, dann eintragen.
+
+### Termin-Ankündigungen (Startseite)
+
+Datenquelle: `_data/ankuendigungen.yml`, Ausgabe über
+`_includes/ankuendigungen.html` als Karten oben in der Inhaltsspalte der
+Startseite (direkt unter dem Hero, vor "Willkommen bei uns!"). Gedacht für
+Termine, die wir selbst ausrichten (Jugendturnier, Stadtmeisterschaft …).
+Pro Eintrag: `bis` (Datum, danach wird die Karte beim nächsten Build
+ausgeblendet), `tage` + `monat` (Kalenderblatt links), `label`, `titel`,
+`info` und optional `link_url`. Nur "Infos" ist verlinkt; externe URLs
+öffnen in neuem Fenster (mit Extern-Symbol), interne Pfade root-relativ.
+Wichtig: Das Ausblenden passiert nur beim Build – nach Ablauf eines
+Termins wird die Karte also erst mit dem nächsten Push entfernt.
 
 ### Globale Vereins-Kennzahlen (`_config.yml`)
 

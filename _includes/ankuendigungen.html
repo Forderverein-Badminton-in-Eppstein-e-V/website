@@ -1,12 +1,11 @@
 {% comment %}
-  Termin-Karten (z. B. eigene Turniere), gepflegt über "ankuendigungen:" im
-  Front Matter der Seite (siehe index.html). Einträge, deren "bis"-Datum vor
-  dem Build-Datum liegt, werden ausgeblendet.
+  Termin-Karten (z. B. eigene Turniere), gepflegt in _data/ankuendigungen.yml.
+  Einträge, deren "bis"-Datum vor dem Build-Datum liegt, werden ausgeblendet.
 {% endcomment %}
-{% if page.ankuendigungen %}
+{% if site.data.ankuendigungen %}
 {% assign heute = site.time | date: "%Y-%m-%d" %}
 {% capture karten %}
-{% for n in page.ankuendigungen %}
+{% for n in site.data.ankuendigungen %}
 {% assign bis = n.bis | date: "%Y-%m-%d" %}
 {% if heute <= bis %}
 <div class="event">

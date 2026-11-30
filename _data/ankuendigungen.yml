@@ -1,0 +1,26 @@
+# Termin-Ankündigungen auf der Startseite (Karten oben in der
+# Inhaltsspalte, direkt unter dem Hero), z. B. für Turniere, die wir selbst
+# ausrichten. Ausgabe über _includes/ankuendigungen.html.
+#
+# - Beliebig viele Einträge, sie erscheinen in dieser Reihenfolge untereinander.
+# - "bis": Ab dem Tag danach wird der Eintrag beim nächsten Build
+#   automatisch ausgeblendet (alte Einträge dürfen also stehen bleiben).
+# - "link_url": extern (https://...) öffnet in neuem Fenster mit
+#   Extern-Symbol, intern root-relativ mit führendem Slash (/seite.html).
+
+- bis: 2027-04-18
+  tage: "17.–18."
+  monat: "April 2027"
+  label: "Jugendturnier bei uns"
+  titel: "1. Verbandsrangliste U17 &amp; U19"
+  info: "Isenachsporthalle Frankenthal · ab 10 Uhr · Zuschauer willkommen"
+  link_url: "https://badminton-rlp.de/spielbetrieb/turniere/verbandsturniere-u19"
+
+# Beispiel für einen weiteren Eintrag (zum Aktivieren "#" entfernen):
+# - bis: 2027-06-20
+#   tage: "19.–20."
+#   monat: "Juni 2027"
+#   label: "Turnier bei uns"
+#   titel: "Frankenthaler Stadtmeisterschaft"
+#   info: "Isenachsporthalle Frankenthal"
+#   link_url: "/spielbetrieb-turniere.html"
