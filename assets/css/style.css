@@ -532,7 +532,7 @@ button:focus-visible {
 }
 
 .hero:not(.hero-simple) .hero-bg {
-  animation: hero-zoom 14s ease-out both;
+  animation: hero-zoom 8s ease-out both;
 }
 
 .hero-text h1,
