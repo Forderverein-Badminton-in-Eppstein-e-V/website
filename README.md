@@ -86,7 +86,6 @@ description: "Meta-Beschreibung für Suchmaschinen"
 | `hero_title` | nein | überschreibt die H1 in der Hero-Sektion, falls sie vom `title` abweichen soll (z. B. bei den Galerie-Seiten) |
 | `hero_image` | nein | schaltet auf die große Foto-Hero-Variante um (aktuell nur `index.html`) |
 | `hero_subtitle`, `hero_cta_text`, `hero_cta_url` | nein | nur relevant zusammen mit `hero_image` |
-| `hero_position` | nein | Bildausschnitt des Hero-Fotos als CSS-`background-position` (z. B. `"center 35%"`); ohne Angabe gilt `left center` aus `style.css` |
 | `noindex` | nein | setzt `<meta name="robots" content="noindex, nofollow">` (aktuell nur Impressum/Datenschutz) |
 | `sitemap` | nein | `false` schließt die Seite aus `sitemap.xml` aus (aktuell nur Impressum/Datenschutz) |
 

@@ -437,6 +437,7 @@ button:focus-visible {
      schmalen/hohen Hero-Boxen schneidet "cover" sonst von beiden Seiten
      gleich viel ab und schneidet das Icon links weg. */
   background-position: left center;
+  opacity: 0.55;
 }
 
 .hero-text {
@@ -467,43 +468,6 @@ button:focus-visible {
   max-width: 48ch;
   color: #e6efe4;
   font-size: 1.05rem;
-}
-
-/* Foto-Hero: statt das ganze Bild gleichmäßig abzudunkeln, liegt nur hinter
-   dem Text (links) ein blauer Verlauf - rechts bleibt das Foto kräftig.
-   Unten läuft das Bild weich ins Weiß der Seite aus. Auf schmalen Screens
-   (Text über volle Breite) gleichmäßige Abdunklung für die Lesbarkeit. */
-.hero-bg {
-  opacity: 1;
-}
-
-.hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(25, 60, 112, 0.93) 0%, rgba(25, 60, 112, 0.75) 38%, rgba(25, 60, 112, 0.15) 100%);
-}
-
-.hero:not(.hero-simple)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 130px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.6) 55%, #fff);
-  pointer-events: none;
-}
-
-.hero-text {
-  z-index: 2;
-  padding-bottom: 5rem;
-}
-
-@media (max-width: 780px) {
-  .hero-bg::after {
-    background: rgba(25, 60, 112, 0.72);
-  }
 }
 
 .hero.hero-simple {
@@ -626,14 +590,6 @@ button:focus-visible {
   float: right;
 }
 
-/* Etwas größere Variante, z. B. für das Willkommensbild auf der Startseite */
-.figure-float.breit {
-  max-width: 300px;
-  border: none;
-  border-radius: 10px;
-  box-shadow: 0 10px 28px rgba(25, 60, 112, 0.18);
-}
-
 .figure-float img {
   width: 100%;
   display: block;
@@ -646,8 +602,7 @@ button:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .figure-float,
-  .figure-float.breit {
+  .figure-float {
     float: none;
     max-width: 100%;
     margin: 1rem 0;
