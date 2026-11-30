@@ -17,21 +17,21 @@
 - bis: 2026-12-12
   tage: "12."
   monat: "Dez 2026"
-  titel: "Weihnachtsfeier der Abteilung"
-  info: "18:30 Uhr im Vereinsrestaurant „Ebbes“"
+  titel: "Weihnachtsfeier"
+  info: "18:30 Uhr im „Ebbes“"
   link_url: "https://www.tsv-eppstein.de/html/ve/ve-aktuelles-detail.php?content_id=49"
 
 - bis: 2026-12-17
   tage: "17."
   monat: "Dez 2026"
-  titel: "Schleifenturnier für Kinder &amp; Jugendliche"
-  info: "17:30–19:00 Uhr · Erwachsene können mitmachen"
+  titel: "Schleifenturnier"
+  info: "17:30–19:00 Uhr"
 
 - bis: 2027-04-18
   tage: "17.–18."
   monat: "Apr 2027"
   titel: "Jugendturnier U17 &amp; U19"
-  info: "1. Verbandsrangliste in der Isenachsporthalle"
+  info: "1. Verbandsrangliste"
   link_url: "https://badminton-rlp.de/spielbetrieb/turniere/verbandsturniere-u19#:~:text=17./18.04.2027"
 
 # Beispiel für einen weiteren Eintrag (zum Aktivieren "#" entfernen):
