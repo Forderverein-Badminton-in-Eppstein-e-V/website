@@ -14,6 +14,12 @@
 #   einer Textstelle springen: URL + "#:~:text=<eindeutiger Text>" (Komma,
 #   Bindestrich und & im Text müssen als %2C, %2D bzw. %26 kodiert sein).
 
+- bis: 2026-12-17
+  tage: "17."
+  monat: "Dez 2026"
+  titel: "Schleifenturnier für Kinder &amp; Jugendliche"
+  info: "17:30–19:00 Uhr · Erwachsene können mitmachen"
+
 - bis: 2027-04-18
   tage: "17.–18."
   monat: "Apr 2027"
