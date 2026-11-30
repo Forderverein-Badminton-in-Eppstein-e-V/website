@@ -9,7 +9,7 @@
 {% for n in page.ankuendigungen %}
 {% assign bis = n.bis | date: "%Y-%m-%d" %}
 {% if heute <= bis %}
-<a class="event" href="{{ n.link_url }}"{% if n.link_url contains "://" %} target="_blank" rel="noopener"{% endif %}>
+<div class="event">
   <span class="event-date">
     <span class="event-days">{{ n.tage }}</span>
     <span class="event-month">{{ n.monat }}</span>
@@ -19,8 +19,14 @@
     <span class="event-title">{{ n.titel }}</span>
     <span class="event-info">{{ n.info }}</span>
   </span>
-  <span class="event-more" aria-hidden="true">Infos ›</span>
-</a>
+  {% if n.link_url %}
+  {% if n.link_url contains "://" %}
+  <a class="event-more" href="{{ n.link_url }}" target="_blank" rel="noopener" aria-label="Infos: {{ n.titel | strip_html }} (öffnet in neuem Fenster)">Infos</a>
+  {% else %}
+  <a class="event-more" href="{{ n.link_url }}" aria-label="Infos: {{ n.titel | strip_html }}">Infos ›</a>
+  {% endif %}
+  {% endif %}
+</div>
 {% endif %}
 {% endfor %}
 {% endcapture %}
