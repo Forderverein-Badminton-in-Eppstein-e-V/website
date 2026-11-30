@@ -7,6 +7,9 @@
 #   automatisch ausgeblendet (alte Einträge dürfen also stehen bleiben).
 # - "link_url": extern (https://...) öffnet in neuem Fenster mit
 #   Extern-Symbol, intern root-relativ mit führendem Slash (/seite.html).
+#   Hat die Zielseite keinen Anker, kann man per Text-Fragment direkt zu
+#   einer Textstelle springen: URL + "#:~:text=<eindeutiger Text>" (Komma,
+#   Bindestrich und & im Text müssen als %2C, %2D bzw. %26 kodiert sein).
 
 - bis: 2027-04-18
   tage: "17.–18."
@@ -14,7 +17,7 @@
   label: "Jugendturnier bei uns"
   titel: "1. Verbandsrangliste U17 &amp; U19"
   info: "Isenachsporthalle Frankenthal · ab 10 Uhr · Zuschauer willkommen"
-  link_url: "https://badminton-rlp.de/spielbetrieb/turniere/verbandsturniere-u19"
+  link_url: "https://badminton-rlp.de/spielbetrieb/turniere/verbandsturniere-u19#:~:text=17./18.04.2027"
 
 # Beispiel für einen weiteren Eintrag (zum Aktivieren "#" entfernen):
 # - bis: 2027-06-20
