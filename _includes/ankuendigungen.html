@@ -1,0 +1,33 @@
+{% comment %}
+  Termin-Karten (z. B. eigene Turniere), gepflegt über "ankuendigungen:" im
+  Front Matter der Seite (siehe index.html). Einträge, deren "bis"-Datum vor
+  dem Build-Datum liegt, werden ausgeblendet.
+{% endcomment %}
+{% if page.ankuendigungen %}
+{% assign heute = site.time | date: "%Y-%m-%d" %}
+{% capture karten %}
+{% for n in page.ankuendigungen %}
+{% assign bis = n.bis | date: "%Y-%m-%d" %}
+{% if heute <= bis %}
+<a class="event" href="{{ n.link_url }}"{% if n.link_url contains "://" %} target="_blank" rel="noopener"{% endif %}>
+  <span class="event-date">
+    <span class="event-days">{{ n.tage }}</span>
+    <span class="event-month">{{ n.monat }}</span>
+  </span>
+  <span class="event-body">
+    <span class="event-label">{{ n.label }}</span>
+    <span class="event-title">{{ n.titel }}</span>
+    <span class="event-info">{{ n.info }}</span>
+  </span>
+  <span class="event-more" aria-hidden="true">Infos ›</span>
+</a>
+{% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign karten_inhalt = karten | strip %}
+{% if karten_inhalt != "" %}
+<div class="events">
+  {{ karten }}
+</div>
+{% endif %}
+{% endif %}
