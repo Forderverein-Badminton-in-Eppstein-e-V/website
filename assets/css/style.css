@@ -506,6 +506,52 @@ button:focus-visible {
   }
 }
 
+/* Beim Laden zoomt das Hero-Foto langsam heraus (Ken-Burns-Effekt),
+   Überschrift und Untertitel blenden sanft von unten ein. Entfällt bei
+   "Bewegung reduzieren" im Betriebssystem. */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.12);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-text-ein {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero:not(.hero-simple) .hero-bg {
+  animation: hero-zoom 14s ease-out both;
+}
+
+.hero-text h1,
+.hero-text p {
+  animation: hero-text-ein 0.9s ease-out both;
+}
+
+.hero-text p {
+  animation-delay: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero:not(.hero-simple) .hero-bg,
+  .hero-text h1,
+  .hero-text p {
+    animation: none;
+  }
+}
+
 .hero.hero-simple {
   /* Diese Variante hat kein <img>, daher keine feste Mindesthöhe -
      sonst wäre sie unnötig hoch mit viel Leerraum. */
