@@ -30,7 +30,7 @@
     {% if page.hero_image %}
     <section class="hero">
       {% comment %} Als CSS-Hintergrundbild statt <img>, da rein dekorativ. {% endcomment %}
-      <div class="hero-bg" style="background-image: url('{{ page.hero_image }}');" role="presentation" aria-hidden="true"></div>
+      <div class="hero-bg" style="background-image: url('{{ page.hero_image }}');{% if page.hero_position %} background-position: {{ page.hero_position }};{% endif %}" role="presentation" aria-hidden="true"></div>
       <div class="hero-text">
         <div class="container">
           <h1>{{ page.hero_title | default: page.title }}</h1>
