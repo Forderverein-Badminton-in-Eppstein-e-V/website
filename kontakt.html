@@ -47,6 +47,13 @@ description: "Kontaktiert die Badminton-Abteilung des TSV Eppstein per Formular 
                     <span data-fs-error="Nachricht"></span>
                 </div>
 
+                <!-- Honeypot gegen Spam-Bots: für Menschen unsichtbar, Formspree verwirft
+                     Einsendungen, bei denen _gotcha ausgefüllt ist. -->
+                <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                    <label for="website">Bitte dieses Feld leer lassen</label>
+                    <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+                </div>
+
                 <button type="submit" class="btn btn-accent" data-fs-submit-btn>Absenden</button>
             </form>
 
