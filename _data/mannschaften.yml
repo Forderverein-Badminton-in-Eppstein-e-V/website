@@ -19,6 +19,10 @@
 #   spieler_ohne_bild - optional, Liste von Namen weiterer Spieler, die
 #                   (noch) nicht mit auf dem Teambild sind. Weglassen/leere
 #                   Liste, wenn nicht benötigt.
+#   badhub_pool_id - optional, Staffel-ID für das Badhub-Widget (Live-Tabelle
+#                   unter der Teamkarte). Steht im Widget-Code von
+#                   plugin.badhub.de als data-pool-id. Weglassen = kein Widget.
+#                   Schlüssel/Verein dafür stehen in _config.yml unter badhub.
 
 - name: "1. Mannschaft"
   liga: "Bezirksoberliga Südwest"
@@ -34,6 +38,7 @@
   spieler_ohne_bild:
   tabelle_url: "https://bvrp-badminton.liga.nu/cgi-bin/WebObjects/nuLigaBADDE.woa/wa/groupPage?championship=VICTOR+BVRP+Ligen+26%2F27&group=41618"
   spielplan_url: "https://bvrp-badminton.liga.nu/cgi-bin/WebObjects/nuLigaBADDE.woa/wa/teamPortrait?teamtable=242541&pageState=vorrunde&championship=VICTOR+BVRP+Ligen+26%2F27&group=41618"
+  badhub_pool_id: "51738"
 
 - name: "2. Mannschaft"
   liga: "Bezirksliga Mitte"
@@ -49,6 +54,7 @@
   spieler_ohne_bild:
   tabelle_url: "https://bvrp-badminton.liga.nu/cgi-bin/WebObjects/nuLigaBADDE.woa/wa/groupPage?championship=VICTOR+BVRP+Ligen+26%2F27&group=41537"
   spielplan_url: "https://bvrp-badminton.liga.nu/cgi-bin/WebObjects/nuLigaBADDE.woa/wa/teamPortrait?teamtable=241749&pageState=vorrunde&championship=VICTOR+BVRP+Ligen+26%2F27&group=41537"
+  badhub_pool_id: "51152"
 
 - name: "3. Mannschaft"
   liga: "Bezirksliga Mitte"
@@ -67,3 +73,4 @@
   spieler_ohne_bild:
   tabelle_url: "https://bvrp-badminton.liga.nu/cgi-bin/WebObjects/nuLigaBADDE.woa/wa/groupPage?championship=VICTOR+BVRP+Ligen+26%2F27&group=41537"
   spielplan_url: "https://bvrp-badminton.liga.nu/cgi-bin/WebObjects/nuLigaBADDE.woa/wa/teamPortrait?teamtable=242393&pageState=vorrunde&championship=VICTOR+BVRP+Ligen+26%2F27&group=41537"
+  badhub_pool_id: "51152"

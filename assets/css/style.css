@@ -790,6 +790,13 @@ button:focus-visible {
   text-align: center;
 }
 
+/* Badhub-Widget (Live-Tabelle) unter den Team-Links */
+.team-card .team-widget {
+  margin-top: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
 /* -------------------- Stat Badges -------------------- */
 .stat-row {
   display: flex;
