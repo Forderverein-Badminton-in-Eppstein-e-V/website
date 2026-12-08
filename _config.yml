@@ -112,3 +112,4 @@ verein:
 exclude:
   - README.md
   - CLAUDE.md
+  - scripts

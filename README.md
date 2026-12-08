@@ -482,6 +482,26 @@ nur über die GitHub-API bzw. `raw.githubusercontent.com`, s. u.). Für
 5. Token gilt jeweils nur für die aktuelle Sandbox-Sitzung, muss in
    jedem neuen Chat erneut übergeben werden.
 
+## Wöchentlicher Spielergebnis-Check (Claude-Routine)
+
+Eine geplante Claude-Code-Routine liest einmal pro Woche die Ergebnisse
+von badhub.de (BVRP) und legt daraus einen News-Post in `_posts/` an.
+badhub.de zeigt automatischen Abrufen per `curl` zeitweise nur eine
+Cloudflare-Zwischenseite ("Just a moment...").
+
+- `scripts/fetch-page.js` lädt eine Seite über den vorinstallierten
+  Headless-Chromium (Playwright) und speichert das HTML:
+  `node scripts/fetch-page.js <URL> <Zieldatei>`. Bleibt die
+  Zwischenseite stehen, endet das Skript mit Exit-Code 2.
+- `.claude/settings.json` erlaubt genau diesen Befehl
+  (`Bash(node scripts/fetch-page.js *)`), damit er in der Routine ohne
+  Rückfrage läuft. Bitte keine breiteren Regeln eintragen.
+- `scripts/` ist in `_config.yml` vom Jekyll-Build ausgeschlossen.
+- Nicht garantiert: Ob die Erlaubnis-Regel die Sicherheitsprüfung im
+  Auto-Modus zuverlässig übergeht und ob der Headless-Browser an
+  Cloudflare vorbeikommt, ist ungetestet. Die zuverlässigere Lösung
+  wäre eine Freigabe oder ein Export vom Seitenbetreiber.
+
 ## Bekannte offene Punkte
 
 - Bilder für `laenderspiele` und `strohhutfest` in der Galerie
