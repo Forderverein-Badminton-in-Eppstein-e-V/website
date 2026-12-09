@@ -490,23 +490,22 @@ nur über die GitHub-API bzw. `raw.githubusercontent.com`, s. u.). Für
 
 ## Wöchentlicher Spielergebnis-Check (Claude-Routine)
 
-Eine geplante Claude-Code-Routine liest einmal pro Woche die Ergebnisse
-von badhub.de (BVRP) und legt daraus einen News-Post in `_posts/` an.
-badhub.de zeigt automatischen Abrufen per `curl` zeitweise nur eine
-Cloudflare-Zwischenseite ("Just a moment...").
+Eine geplante Claude-Code-Routine ("TSV Eppstein Badminton -
+Ergebnischeck", montags) holt die Ligaergebnisse der Woche und legt
+daraus einen News-Post in `_posts/` an. Der Prompt der Routine wird in
+claude.ai bei den geplanten Tasks gepflegt, nicht hier im Repo.
 
-- `scripts/fetch-page.js` lädt eine Seite über den vorinstallierten
-  Headless-Chromium (Playwright) und speichert das HTML:
-  `node scripts/fetch-page.js <URL> <Zieldatei>`. Bleibt die
-  Zwischenseite stehen, endet das Skript mit Exit-Code 2.
-- `.claude/settings.json` erlaubt genau diesen Befehl
-  (`Bash(node scripts/fetch-page.js *)`), damit er in der Routine ohne
-  Rückfrage läuft. Bitte keine breiteren Regeln eintragen.
-- `scripts/` ist in `_config.yml` vom Jekyll-Build ausgeschlossen.
-- Nicht garantiert: Ob die Erlaubnis-Regel die Sicherheitsprüfung im
-  Auto-Modus zuverlässig übergeht und ob der Headless-Browser an
-  Cloudflare vorbeikommt, ist ungetestet. Die zuverlässigere Lösung
-  wäre eine Freigabe oder ein Export vom Seitenbetreiber.
+- **Datenquelle:** Badhub-Datenpartner-API
+  (`https://badhub.de/api/partner/v1`, Doku unter `/docs`). Zugang von
+  Badhub auf den Verein (Badhub-ID 1192) beschränkt, Scopes
+  `spielbetrieb`, `mannschaften`, `struktur`, `vereine`; Limit 10
+  Anfragen/Minute, 500/Tag.
+- **Schlüssel:** liegt ausschließlich als *Network secret* (Host
+  `badhub.de`) in der Cloud-Umgebung der Routine. Der Proxy hängt den
+  Header `Authorization: Bearer ...` an; der Schlüssel steht weder im
+  Repo noch in Umgebungsvariablen und gehört auch nicht hierher.
+- Die badhub.de-Webseiten selbst werden nicht mehr abgerufen (seit
+  Dezember 2026 hinter einer Cloudflare-Prüfung).
 
 ## Bekannte offene Punkte
 
