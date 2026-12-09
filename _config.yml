@@ -107,15 +107,6 @@ verein:
   # stehen jetzt strukturiert in _data/mannschaften.yml, zusammen mit
   # Tabellen-/Spielplan-Links pro Team.
 
-# Badhub-Widget (Live-Ligatabelle auf spielbetrieb-mannschaften.html).
-# Schlüssel ist an die Domain tsv-eppstein-badminton.de gebunden (vergeben
-# über https://plugin.badhub.de/). Welche Tabelle eine Mannschaft zeigt,
-# steht pro Team als badhub_pool_id in _data/mannschaften.yml.
-badhub:
-  key: "bhd_39047cd04bad2b68ad57f96ed64aac00"
-  club: "1192"
-  federation: "bvrp"
-
 # Dateien/Ordner, die Jekyll beim Build ignorieren soll (Dev-Kram, keine
 # Website-Inhalte).
 exclude:

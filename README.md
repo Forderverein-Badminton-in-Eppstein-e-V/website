@@ -185,15 +185,11 @@ dem Teambild, von links nach rechts), `spieler_ohne_bild` (Liste
 weiterer Spieler, die noch nicht mit auf dem Teambild sind).
 Fehlende optionale Felder werden auf `spielbetrieb-mannschaften.html`
 einfach nicht angezeigt, kein Fehler. Liga-Tabellen/Spielpläne verlinken direkt
-zu nuLiga (BVRP). Zusätzlich zeigt jede Teamkarte mit optionalem Feld
-`badhub_pool_id` die Live-Ligatabelle über das offizielle Badhub-Widget
-(https://plugin.badhub.de/, kostenlos, iframe, keine Cookies). Schlüssel,
-Vereins-ID und Verband stehen zentral in `_config.yml` unter `badhub:`;
-der Schlüssel ist an die Domain gebunden, lokal (localhost) bleibt das
-Widget daher evtl. leer. Neue Saison = neue `data-pool-id` im Widget-
-Generator von Badhub holen und in `_data/mannschaften.yml` eintragen.
-Datenschutzhinweis dazu in `datenschutz.html` unter "5. Eingebettete
-Inhalte".
+zu nuLiga (BVRP). Ein Live-Einbetten der Tabelle wurde geprüft und
+verworfen: nuLiga hat kein offizielles Embed-Feature, und das
+Badhub-Widget (plugin.badhub.de) lädt im iframe Google Analytics. Die
+Website verzichtet bewusst auf Google und damit auf einen Cookie-Banner
+(siehe "GoatCounter" unten).
 
 ### Galerie (`galerie.html` + `galerie-*.html`)
 

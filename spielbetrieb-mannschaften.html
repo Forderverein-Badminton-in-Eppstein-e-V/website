@@ -45,17 +45,6 @@ description: "Unsere Mannschaften im Liga-Spielbetrieb der Badminton-Abteilung d
             <a class="btn btn-outline" style="color:var(--court); border-color: var(--court);"
               href="{{ team.spielplan_url }}" target="_blank" rel="noopener">Nächste Spiele</a>
           </div>
-
-          {% if team.badhub_pool_id %}
-          <div class="team-widget">
-            <script src="https://plugin.badhub.de/embed.js"
-              data-key="{{ site.badhub.key }}"
-              data-club="{{ site.badhub.club }}"
-              data-federation="{{ site.badhub.federation }}"
-              data-theme="light"
-              data-pool-id="{{ team.badhub_pool_id }}"></script>
-          </div>
-          {% endif %}
         </div>
         {% endfor %}
       </div>
