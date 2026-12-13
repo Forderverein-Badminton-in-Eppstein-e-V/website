@@ -1,6 +1,6 @@
 # Termin-Ankündigungen auf der Startseite (Karten oben in der
 # Inhaltsspalte, direkt unter dem Hero), z. B. für Turniere, die wir selbst
-# ausrichten. Ausgabe über _includes/ankuendigungen.html.
+# ausrichten. Ausgabe über _includes/ankuendigungen.html. 
 #
 # - Beliebig viele Einträge, sie erscheinen in dieser Reihenfolge untereinander.
 # - Karte bewusst kompakt: "tage" + "monat" (kurz, z. B. "Apr 2027") im
