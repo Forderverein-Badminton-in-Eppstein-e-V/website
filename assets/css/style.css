@@ -1285,6 +1285,9 @@ button:focus-visible {
 }
 
 .aktuelles-kopf a {
+  /* line-height 1: sonst steht der Link unten über die Überschrift hinaus,
+     die Kopfzeile wird höher und die News starten tiefer als die Termine */
+  line-height: 1;
   font-weight: 600;
   white-space: nowrap;
   text-decoration: underline;
