@@ -282,8 +282,8 @@ rechts die 3 neuesten News (Titel + Datum). Gibt es keinen aktiven
 Termin, nehmen die News die volle Breite ein.
 
 Die Terminliste ist eine weiße Liste mit einer Zeile pro Termin
-(Wochentag + Datum, Titel mit farbigem Tag, darunter eine Info-Zeile mit
-Link "Infos"). Sie mischt zwei Quellen, gemeinsam nach Datum sortiert:
+(Wochentag + Datum, Titel mit farbigem Tag, darunter eine Info-Zeile
+"Info · Spielort · Infos", jeweils nur wenn vorhanden). Sie mischt zwei Quellen, gemeinsam nach Datum sortiert:
 
 - **Eigene Termine** aus `_data/ankuendigungen.yml` (Turniere,
   Vereinsfeiern …), von Hand gepflegt. Pro Eintrag: `datum` (erster Tag),
@@ -291,8 +291,9 @@ Link "Infos"). Sie mischt zwei Quellen, gemeinsam nach Datum sortiert:
   `typ` (Text des Tags, Standard "Verein"), optional `info` (eine kurze
   Zeile) und optional `link_url`. Alle nicht abgelaufenen Einträge werden
   **immer** angezeigt, egal wie weit in der Zukunft – also erst eintragen,
-  wenn sie auf die Startseite sollen. Turniere ohne `link_url` verlinken
-  automatisch unsere Hallenseite.
+  wenn sie auf die Startseite sollen. Zusätzlich optional `ort`
+  (Spielort, erscheint als Link mit dem Namen; "Isenachsporthalle"
+  verlinkt automatisch unsere Hallenseite, sonst `ort_url` angeben).
 - **Das nächste Spiel jeder Mannschaft** aus `_data/spiele.yml`. Die Datei
   enthält alle kommenden Ligaspiele (Heim und Auswärts) und wird
   ausschließlich von der Ergebnischeck-Routine (siehe unten) bei jedem
@@ -300,10 +301,11 @@ Link "Infos"). Sie mischt zwei Quellen, gemeinsam nach Datum sortiert:
   wählt beim Build pro Mannschaft das nächste Spiel aus; ein Derby zählt
   für beide Mannschaften und erscheint nur einmal. Titel "Heim vs. Gast"
   (tatsächlicher Gastgeber zuerst, eigene Mannschaften als "Team x"), Tag
-  "Heim", "Auswärts" oder "Derby", Info-Zeile mit Uhrzeit und "Infos":
-  bei Auswärtsspielen die Badhub-Seite der gegnerischen Halle
-  (`https://badhub.de/bvrp/halle/<halle_id>`, ohne `halle_id` kein Link),
-  bei Heim- und Derbyspielen unsere Hallenseite.
+  "Heim", "Auswärts" oder "Derby", Info-Zeile mit Uhrzeit und Spielort
+  als Link mit dem Hallennamen: auswärts `halle` mit Link auf
+  `https://badhub.de/bvrp/halle/<halle_id>` (ohne `halle` kein Ort), bei
+  Heim- und Derbyspielen "Isenachsporthalle" mit Link auf unsere
+  Hallenseite.
   Mannschaften werden nicht fest verdrahtet – ein neues "Team 4" in der
   Datei erscheint automatisch.
 

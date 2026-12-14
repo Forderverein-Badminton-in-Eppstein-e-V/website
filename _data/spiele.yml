@@ -21,11 +21,14 @@
 #   gast     - Gastmannschaft (dito)
 #   art      - heim | auswaerts | derby (aus Sicht von TSV Eppstein)
 #   teams    - Liste der beteiligten eigenen Mannschaften, z. B. ["Team 2"]
-#   halle_id - nur bei Auswärtsspielen: Badhub-ID der Halle (hall.id der
-#              Begegnung). "Infos" verlinkt dann auf
-#              https://badhub.de/bvrp/halle/<halle_id>. Weglassen, wenn die
-#              Halle fehlt oder das Heimrecht getauscht wurde (dann kein Link).
-#              Heim- und Derbyspiele verlinken immer unsere Hallenseite.
+#   halle    - nur bei Auswärtsspielen: Name der Halle (hall.name), wird
+#              als Spielort angezeigt
+#   halle_id - nur bei Auswärtsspielen: Badhub-ID der Halle (hall.id), der
+#              Hallenname verlinkt dann auf https://badhub.de/bvrp/halle/<id>.
+#              halle und halle_id weglassen, wenn die Halle fehlt oder das
+#              Heimrecht getauscht wurde (dann kein Spielort).
+#              Heim- und Derbyspiele zeigen immer die Isenachsporthalle mit
+#              Link auf unsere Hallenseite.
 
 stand: 2026-12-14
 
@@ -56,6 +59,7 @@ spiele:
     gast: "Team 1"
     art: auswaerts
     teams: ["Team 1"]
+    halle: "Rheinauenhalle II Waldsee"
     halle_id: 641
 
   - datum: 2027-02-13
@@ -71,6 +75,7 @@ spiele:
     gast: "Team 1"
     art: auswaerts
     teams: ["Team 1"]
+    halle: "Rheinhalle Maximiliansau"
     halle_id: 642
 
   - datum: 2027-02-20
@@ -100,6 +105,7 @@ spiele:
     gast: "Team 3"
     art: auswaerts
     teams: ["Team 3"]
+    halle: "Rehbachhalle Neuhofen"
     halle_id: 639
 
   - datum: 2027-03-13
@@ -115,6 +121,7 @@ spiele:
     gast: "Team 1"
     art: auswaerts
     teams: ["Team 1"]
+    halle: "Schulsporthalle Wolfstein"
     halle_id: 654
 
   - datum: 2027-03-20
@@ -123,6 +130,7 @@ spiele:
     gast: "Team 3"
     art: auswaerts
     teams: ["Team 3"]
+    halle: "Post-SV Sporthalle Ludwigshafen"
     halle_id: 638
 
   - datum: 2027-03-20
@@ -131,6 +139,7 @@ spiele:
     gast: "Team 2"
     art: auswaerts
     teams: ["Team 2"]
+    halle: "Rheinauenhalle II Waldsee"
     halle_id: 641
 
   - datum: 2027-03-20

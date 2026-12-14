@@ -1,6 +1,8 @@
 {% comment %}
-  Ein Ligaspiel als Zeile der Terminliste (Parameter: spiel). Link "Infos":
-  auswärts die Badhub-Hallenseite (halle_id), sonst unsere Hallenseite.
+  Ein Ligaspiel als Zeile der Terminliste (Parameter: spiel). Spielort als
+  Link mit dem Hallennamen: auswärts "halle" -> Badhub-Hallenseite
+  (halle_id; ohne halle kein Ort), heim/derby Isenachsporthalle -> unsere
+  Hallenseite.
 {% endcomment %}
 {% assign sp = include.spiel %}
 {% case sp.art %}
@@ -11,8 +13,10 @@
 {% assign sp_titel = sp.heim | append: " vs. " | append: sp.gast %}
 {% if sp.zeit %}{% assign sp_info = sp.zeit | append: " Uhr" %}{% else %}{% assign sp_info = nil %}{% endif %}
 {% if sp.art == "auswaerts" %}
-{% if sp.halle_id %}{% assign sp_link = "https://badhub.de/bvrp/halle/" | append: sp.halle_id %}{% else %}{% assign sp_link = nil %}{% endif %}
+{% assign sp_ort = sp.halle %}
+{% if sp.halle and sp.halle_id %}{% assign sp_ort_link = "https://badhub.de/bvrp/halle/" | append: sp.halle_id %}{% else %}{% assign sp_ort_link = nil %}{% endif %}
 {% else %}
-{% assign sp_link = "/spielbetrieb-unsere-halle.html" %}
+{% assign sp_ort = "Isenachsporthalle" %}
+{% assign sp_ort_link = "/spielbetrieb-unsere-halle.html" %}
 {% endif %}
-{% include termin-zeile.html datum=sp.datum titel=sp_titel tag=sp_tag tag_art=sp.art info=sp_info link=sp_link %}
+{% include termin-zeile.html datum=sp.datum titel=sp_titel tag=sp_tag tag_art=sp.art info=sp_info ort=sp_ort ort_link=sp_ort_link %}

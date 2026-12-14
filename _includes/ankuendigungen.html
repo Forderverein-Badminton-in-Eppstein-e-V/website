@@ -16,9 +16,9 @@
   {% else %}{% break %}{% endif %}
   {% endfor %}
   {% assign n_typ = n.typ | default: "Verein" %}
-  {% comment %}Turniere ohne eigenen Link verlinken unsere Hallenseite{% endcomment %}
-  {% if n.link_url %}{% assign n_link = n.link_url %}{% elsif n.typ == "Turnier" %}{% assign n_link = "/spielbetrieb-unsere-halle.html" %}{% else %}{% assign n_link = nil %}{% endif %}
-  {% include termin-zeile.html datum=n.datum bis=n.bis titel=n.titel tag=n_typ tag_art="verein" info=n.info link=n_link %}
+  {% comment %}Ort "Isenachsporthalle" ohne ort_url verlinkt unsere Hallenseite{% endcomment %}
+  {% if n.ort_url %}{% assign n_ort_link = n.ort_url %}{% elsif n.ort == "Isenachsporthalle" %}{% assign n_ort_link = "/spielbetrieb-unsere-halle.html" %}{% else %}{% assign n_ort_link = nil %}{% endif %}
+  {% include termin-zeile.html datum=n.datum bis=n.bis titel=n.titel tag=n_typ tag_art="verein" info=n.info ort=n.ort ort_link=n_ort_link link=n.link_url %}
   {% endfor %}
   {% for sp in termine_spiele offset: spiel_i %}
   {% include termine-spiel.html spiel=sp %}

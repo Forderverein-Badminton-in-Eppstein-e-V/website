@@ -1,7 +1,9 @@
 {% comment %}
   Eine Zeile der Terminliste. Parameter: datum, bis (optional), titel,
   tag (Text), tag_art (CSS-Modifier: heim/auswaerts/derby/verein),
-  info (optional), link (optional).
+  info (optional, Text), ort + ort_link (optional, Spielort als Link mit
+  dem Namen der Halle), link (optional, "Infos"). Info-Zeile:
+  info · Ort · Infos (jeweils nur, wenn vorhanden).
 {% endcomment %}
 {% assign wochentage = "So,Mo,Di,Mi,Do,Fr,Sa" | split: "," %}
 {% assign wt = include.datum | date: "%w" | plus: 0 %}
@@ -15,9 +17,12 @@
   </p>
   <div class="termin-body">
     <h3 class="termin-titel">{{ include.titel }} <span class="termin-label termin-label--{{ include.tag_art }}">{{ include.tag }}</span></h3>
-    {% if include.info or include.link %}
+    {% if include.info or include.ort or include.link %}
+    {% assign teil = false %}
     <p class="termin-info">
-      {{ include.info }}{% if include.link %}{% if include.info %} · {% endif %}{% if include.link contains "://" %}<a href="{{ include.link }}" target="_blank" rel="noopener">Infos</a>{% else %}<a href="{{ include.link }}">Infos ›</a>{% endif %}{% endif %}
+      {% if include.info %}{{ include.info }}{% assign teil = true %}{% endif %}
+      {% if include.ort %}{% if teil %} · {% endif %}{% if include.ort_link contains "://" %}<a href="{{ include.ort_link }}" target="_blank" rel="noopener">{{ include.ort }}</a>{% elsif include.ort_link %}<a href="{{ include.ort_link }}">{{ include.ort }}&nbsp;›</a>{% else %}{{ include.ort }}{% endif %}{% assign teil = true %}{% endif %}
+      {% if include.link %}{% if teil %} · {% endif %}{% if include.link contains "://" %}<a href="{{ include.link }}" target="_blank" rel="noopener">Infos</a>{% else %}<a href="{{ include.link }}">Infos&nbsp;›</a>{% endif %}{% endif %}
     </p>
     {% endif %}
   </div>

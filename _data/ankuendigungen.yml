@@ -14,8 +14,10 @@
 # - "typ": optional, Text des Tags hinter dem Titel (z. B. "Turnier");
 #   ohne Angabe "Verein".
 # - "info": optional, eine kurze Zeile (Uhrzeit, Ort, ...).
-# - "link_url": optional, Link "Infos". Fehlt er bei typ "Turnier", wird
-#   automatisch unsere Hallenseite verlinkt. Extern (https://...) öffnet in
+# - "ort": optional, Name des Spielorts (erscheint als Link mit diesem
+#   Namen). "Isenachsporthalle" verlinkt automatisch unsere Hallenseite;
+#   für andere Orte "ort_url" angeben (sonst nur Text).
+# - "link_url": optional, Link "Infos" (z. B. Ausschreibung). Extern (https://...) öffnet in
 #   neuem Fenster mit Extern-Symbol, intern root-relativ mit führendem
 #   Slash (/seite.html). Hat die Zielseite keinen Anker, kann man per
 #   Text-Fragment direkt zu einer Textstelle springen: URL +
@@ -31,12 +33,14 @@
   titel: "Schleifchenturnier"
   typ: "Turnier"
   info: "17:30–19:00 Uhr"
+  ort: "Isenachsporthalle"
 
 - datum: 2027-04-17
   bis: 2027-04-18
   titel: "Jugendturnier U17 &amp; U19"
   typ: "Turnier"
   info: "1. Verbandsrangliste"
+  ort: "Isenachsporthalle"
   link_url: "https://badminton-rlp.de/spielbetrieb/turniere/verbandsturniere-u19#:~:text=17./18.04.2027"
 
 # Beispiel für einen weiteren Eintrag (zum Aktivieren "#" entfernen):
@@ -44,5 +48,6 @@
 #   bis: 2027-06-20
 #   titel: "Stadtmeisterschaft"
 #   typ: "Turnier"
-#   info: "Offenes Turnier in der Isenachsporthalle"
+#   info: "Offenes Turnier"
+#   ort: "Isenachsporthalle"
 #   link_url: "/spielbetrieb-turniere.html"
