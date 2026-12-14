@@ -1356,6 +1356,11 @@ button:focus-visible {
   margin: 0 0 0.1rem;
 }
 
+/* Heimspieltag mit mehreren Spielen: Abstand zwischen den Paarungen */
+.event .event-info + .event-title {
+  margin-top: 0.45rem;
+}
+
 .event .event-info {
   font-size: 0.88rem;
   color: #dfe6f1;

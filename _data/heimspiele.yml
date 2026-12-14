@@ -14,7 +14,9 @@
 #   (siehe _includes/ankuendigungen.html).
 # - Pro Spiel: "heim" (eigene Mannschaft als "Team 1", "Team 2", "Team 3"), "gast"
 #   (Gegner wie im Spielplan; bei Derby die andere eigene Mannschaft) und
-#   optional "zeit" ("HH:MM", weglassen wenn unbekannt).
+#   optional "zeit" ("HH:MM", weglassen wenn unbekannt) sowie optional
+#   "link_url" (Badhub-Seite der Begegnung; fehlt er, verlinkt die Karte
+#   die Badhub-Vereinsseite).
 
 stand: 2026-12-14
 

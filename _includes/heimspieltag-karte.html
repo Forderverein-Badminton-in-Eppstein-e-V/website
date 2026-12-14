@@ -1,7 +1,9 @@
 {% comment %}
   Termin-Karte für den nächsten Heimspieltag (Daten aus _data/heimspiele.yml,
   automatisch von der Ergebnischeck-Routine gepflegt). Erwartet
-  include.spieltag. Gleiches Markup wie die Karten in ankuendigungen.html.
+  include.spieltag. Gleiches Markup wie die Karten in ankuendigungen.html:
+  pro Spiel "Team x vs. Gegner" als Titel, darunter Uhrzeit + Badhub-Link
+  ("link_url" des Spiels, sonst die Badhub-Vereinsseite).
 {% endcomment %}
 {% assign monate = "Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez" | split: "," %}
 {% assign s = include.spieltag %}
@@ -12,8 +14,12 @@
     <span class="event-month">{{ monate[m_idx] }} {{ s.datum | date: "%Y" }}</span>
   </p>
   <div class="event-body">
+    {% for sp in s.spiele %}
+    {% assign link = sp.link_url | default: "https://badhub.de/bvrp/verein.php?id=1192" %}
+    <h3 class="event-title">{{ sp.heim }} vs. {{ sp.gast }}</h3>
     <p class="event-info">
-      {% for sp in s.spiele %}{% unless forloop.first %}<br>{% endunless %}{{ sp.heim }} – {{ sp.gast }}{% if sp.zeit %} · {{ sp.zeit }} Uhr{% endif %}{% endfor %}
+      {% if sp.zeit %}{{ sp.zeit }} Uhr · {% endif %}<a class="event-more" href="{{ link }}" target="_blank" rel="noopener">Badhub</a>
     </p>
+    {% endfor %}
   </div>
 </div>

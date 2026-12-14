@@ -301,10 +301,11 @@ die Ergebnischeck-Routine (siehe unten) bei jedem Lauf komplett neu –
 nicht von Hand bearbeiten, eigene Termine gehören in
 `ankuendigungen.yml`. Gezeigt wird nur der erste Spieltag, dessen Datum
 nicht in der Vergangenheit liegt; er wird chronologisch zwischen die
-Ankündigungen (nach deren `bis`) einsortiert. Die Karte hat bewusst
-keinen Titel und keinen Link, nur eine Zeile pro Spiel ("Team 2 –
-SG Friesenheim · 16:00 Uhr"; eigene Mannschaften immer als "Team x");
-mehrere Spiele am selben Tag stehen untereinander auf einer Karte.
+Ankündigungen (nach deren `bis`) einsortiert. Pro Spiel zeigt die Karte
+die Paarung als Titel ("Team 2 vs. SG Friesenheim"; eigene Mannschaften
+immer als "Team x") und darunter Uhrzeit + Link "Badhub" (optionales
+Feld `link_url` des Spiels, sonst die Badhub-Vereinsseite); mehrere
+Spiele am selben Tag stehen untereinander auf einer Karte.
 Solange ein Heimspieltag angezeigt wird, heißt die Überschrift
 "Termine & Heimspiele", sonst nur "Termine". Das Feld `stand` (Datum des
 Laufs) wird nicht angezeigt, sorgt aber dafür, dass jeder Lauf einen
