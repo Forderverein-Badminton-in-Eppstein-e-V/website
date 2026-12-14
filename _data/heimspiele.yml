@@ -1,0 +1,70 @@
+# Kommende Heimspiele für die Termin-Karte auf der Startseite.
+#
+# WIRD AUTOMATISCH GESCHRIEBEN von der wöchentlichen Routine
+# "TSV Eppstein Badminton - Ergebnischeck" (montags) aus der
+# Badhub-API und bei jedem Lauf komplett neu erzeugt. Handänderungen
+# werden beim nächsten Lauf überschrieben – eigene Termine gehören in
+# _data/ankuendigungen.yml.
+#
+# - "stand": Datum des Laufs. Ändert sich bei jedem Lauf, damit immer ein
+#   Commit (und damit ein neuer Build) entsteht und abgelaufene Termine
+#   verschwinden. Wird NICHT auf der Seite angezeigt.
+# - "spieltage": alle kommenden Heimspiele, nach Datum gruppiert und
+#   sortiert. Angezeigt wird nur der nächste nicht vergangene Spieltag
+#   (siehe _includes/ankuendigungen.html).
+# - Pro Spiel: "heim" (eigene Mannschaft, z. B. "2. Mannschaft"), "gast"
+#   (Gegner wie im Spielplan; bei Derby die andere eigene Mannschaft) und
+#   optional "zeit" ("HH:MM", weglassen wenn unbekannt).
+
+stand: 2026-12-14
+
+spieltage:
+  - datum: 2027-01-07
+    spiele:
+      - heim: "2. Mannschaft"
+        gast: "3. Mannschaft"
+        zeit: "19:00"
+
+  - datum: 2027-01-14
+    spiele:
+      - heim: "3. Mannschaft"
+        gast: "SG Friesenheim"
+        zeit: "19:00"
+
+  - datum: 2027-01-16
+    spiele:
+      - heim: "2. Mannschaft"
+        gast: "TuS Neuhofen IV"
+
+  - datum: 2027-02-13
+    spiele:
+      - heim: "1. Mannschaft"
+        gast: "BV Kaiserslautern III"
+        zeit: "17:30"
+
+  - datum: 2027-02-20
+    spiele:
+      - heim: "3. Mannschaft"
+        gast: "ASV Waldsee III"
+        zeit: "16:00"
+
+  - datum: 2027-03-06
+    spiele:
+      - heim: "2. Mannschaft"
+        gast: "SG Friesenheim"
+        zeit: "16:00"
+      - heim: "1. Mannschaft"
+        gast: "DJK Eintracht Ludwigshafen"
+        zeit: "18:00"
+
+  - datum: 2027-03-13
+    spiele:
+      - heim: "2. Mannschaft"
+        gast: "Post SV Ludwigshafen II"
+        zeit: "16:00"
+
+  - datum: 2027-03-20
+    spiele:
+      - heim: "1. Mannschaft"
+        gast: "SG Speyer/Römerberg"
+        zeit: "18:30"

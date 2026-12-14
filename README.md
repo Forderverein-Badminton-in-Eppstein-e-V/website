@@ -41,6 +41,7 @@ automatisch von GitHub aus den Quelldateien zu fertigem HTML gebaut (siehe
 │   ├── mannschaften.yml        ← Mannschaftsdaten (Liga, Links, Kader)
 │   ├── sponsoren.yml           ← Sponsoren-Liste
 │   ├── ankuendigungen.yml      ← Termin-Ankündigungen auf der Startseite (z. B. eigene Turniere)
+│   ├── heimspiele.yml          ← kommende Heimspiele (automatisch von der Ergebnischeck-Routine)
 │   └── gallery.yml             ← Bild-Daten für die Galerie-Seiten
 ├── _config.yml                 ← Jekyll-Konfiguration (Plugins, Vereins-Kennzahlen, SEO)
 ├── _posts/
@@ -293,6 +294,19 @@ interne Pfade root-relativ.
 Wichtig: Das Ausblenden passiert nur beim Build – nach Ablauf eines
 Termins wird die Karte also erst mit dem nächsten Push entfernt.
 
+Zusätzlich zeigt der Bereich automatisch den **nächsten Heimspieltag**
+(Datenquelle `_data/heimspiele.yml`, Karte in
+`_includes/heimspieltag-karte.html`). Die Datei schreibt ausschließlich
+die Ergebnischeck-Routine (siehe unten) bei jedem Lauf komplett neu –
+nicht von Hand bearbeiten, eigene Termine gehören in
+`ankuendigungen.yml`. Gezeigt wird nur der erste Spieltag, dessen Datum
+nicht in der Vergangenheit liegt; er wird chronologisch zwischen die
+Ankündigungen (nach deren `bis`) einsortiert. Mehrere Spiele am selben
+Tag erscheinen als ein "Heimspieltag". Das Feld `stand` (Datum des
+Laufs) wird nicht angezeigt, sorgt aber dafür, dass jeder Lauf einen
+Commit und damit einen neuen Build auslöst, sodass abgelaufene Karten
+spätestens nach einer Woche verschwinden.
+
 ### Globale Vereins-Kennzahlen (`_config.yml`)
 
 Zahlen wie Mitgliederzahl, Gründungsjahr oder Anzahl Mannschaften stehen
@@ -488,7 +502,10 @@ nur über die GitHub-API bzw. `raw.githubusercontent.com`, s. u.). Für
 
 Eine geplante Claude-Code-Routine ("TSV Eppstein Badminton -
 Ergebnischeck", montags) holt die Ligaergebnisse der Woche und legt
-daraus einen News-Post in `_posts/` an. Der Prompt der Routine wird in
+daraus einen News-Post in `_posts/` an. Außerdem schreibt sie bei jedem
+Lauf `_data/heimspiele.yml` neu (kommende Heimspiele für die
+Termin-Karte, immer mit Commit, siehe "Termine & News auf der
+Startseite"). Der Prompt der Routine wird in
 claude.ai bei den geplanten Tasks gepflegt, nicht hier im Repo.
 
 - **Datenquelle:** Badhub-Datenpartner-API

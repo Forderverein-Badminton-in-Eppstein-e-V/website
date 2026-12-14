@@ -1,13 +1,27 @@
 {% comment %}
-  Termin-Karten (z. B. eigene Turniere), gepflegt in _data/ankuendigungen.yml.
-  Einträge, deren "bis"-Datum vor dem Build-Datum liegt, werden ausgeblendet.
+  Termin-Karten auf der Startseite. Zwei Quellen:
+  - _data/ankuendigungen.yml: eigene Termine (z. B. Turniere), von Hand gepflegt.
+    Einträge, deren "bis"-Datum vor dem Build-Datum liegt, werden ausgeblendet.
+  - _data/heimspiele.yml: von der Ergebnischeck-Routine geschrieben. Gezeigt
+    wird nur der nächste nicht vergangene Heimspieltag, chronologisch passend
+    zwischen die Ankündigungen einsortiert (verglichen mit deren "bis").
   Eingebunden in _includes/aktuelles.html.
 {% endcomment %}
 {% assign heute = site.time | date: "%Y-%m-%d" %}
+{% assign heimspieltag = nil %}
+{% for s in site.data.heimspiele.spieltage %}
+{% assign d = s.datum | date: "%Y-%m-%d" %}
+{% if heute <= d %}{% assign heimspieltag = s %}{% assign heimspiel_datum = d %}{% break %}{% endif %}
+{% endfor %}
+{% assign heimspiel_gezeigt = false %}
 <div class="events">
   {% for n in site.data.ankuendigungen %}
   {% assign bis = n.bis | date: "%Y-%m-%d" %}
   {% if heute <= bis %}
+  {% if heimspieltag and heimspiel_gezeigt == false and heimspiel_datum < bis %}
+  {% include heimspieltag-karte.html spieltag=heimspieltag %}
+  {% assign heimspiel_gezeigt = true %}
+  {% endif %}
   <div class="event">
     <p class="event-date">
       <span class="event-days">{{ n.tage }}</span>
@@ -22,4 +36,7 @@
   </div>
   {% endif %}
   {% endfor %}
+  {% if heimspieltag and heimspiel_gezeigt == false %}
+  {% include heimspieltag-karte.html spieltag=heimspieltag %}
+  {% endif %}
 </div>

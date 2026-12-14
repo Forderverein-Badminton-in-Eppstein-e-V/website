@@ -1,0 +1,21 @@
+{% comment %}
+  Termin-Karte für den nächsten Heimspieltag (Daten aus _data/heimspiele.yml,
+  automatisch von der Ergebnischeck-Routine gepflegt). Erwartet
+  include.spieltag. Gleiches Markup wie die Karten in ankuendigungen.html.
+{% endcomment %}
+{% assign monate = "Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez" | split: "," %}
+{% assign s = include.spieltag %}
+{% assign m_idx = s.datum | date: "%-m" | minus: 1 %}
+<div class="event">
+  <p class="event-date">
+    <span class="event-days">{{ s.datum | date: "%-d" }}.</span>
+    <span class="event-month">{{ monate[m_idx] }} {{ s.datum | date: "%Y" }}</span>
+  </p>
+  <div class="event-body">
+    <h3 class="event-title">{% if s.spiele.size > 1 %}Heimspieltag{% else %}Heimspiel{% endif %}</h3>
+    <p class="event-info">
+      {% for sp in s.spiele %}{{ sp.heim }} – {{ sp.gast }}{% if sp.zeit %} · {{ sp.zeit }} Uhr{% endif %}<br>{% endfor %}
+      <a class="event-more" href="/spielbetrieb-unsere-halle.html">Infos ›</a>
+    </p>
+  </div>
+</div>

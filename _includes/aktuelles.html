@@ -1,7 +1,7 @@
 {% comment %}
   "Aktuelles"-Bereich der Startseite: cremefarbene Box (Inhaltsbreite)
   unter Willkommenstext + Trainingszeiten. Links die Termin-Karten aus _data/ankuendigungen.yml (nur nicht abgelaufene, siehe
-  "bis"), rechts die neuesten News. Gibt es keinen aktiven Termin, nehmen die
+  "bis") plus der nächste Heimspieltag aus _data/heimspiele.yml, rechts die neuesten News. Gibt es keinen aktiven Termin, nehmen die
   News die volle Breite ein.
 {% endcomment %}
 {% assign heute = site.time | date: "%Y-%m-%d" %}
@@ -9,6 +9,10 @@
 {% for n in site.data.ankuendigungen %}
 {% assign bis = n.bis | date: "%Y-%m-%d" %}
 {% if heute <= bis %}{% assign termine_aktiv = termine_aktiv | plus: 1 %}{% endif %}
+{% endfor %}
+{% for s in site.data.heimspiele.spieltage %}
+{% assign d = s.datum | date: "%Y-%m-%d" %}
+{% if heute <= d %}{% assign termine_aktiv = termine_aktiv | plus: 1 %}{% break %}{% endif %}
 {% endfor %}
 {% assign neueste_news = site.posts | slice: 0, 3 %}
 {% if termine_aktiv > 0 or neueste_news.size > 0 %}
