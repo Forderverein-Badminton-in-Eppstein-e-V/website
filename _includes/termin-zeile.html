@@ -21,8 +21,8 @@
     {% assign teil = false %}
     <p class="termin-info">
       {% if include.info %}{{ include.info }}{% assign teil = true %}{% endif %}
-      {% if include.ort %}{% if teil %} · {% endif %}{% if include.ort_link contains "://" %}<a href="{{ include.ort_link }}" target="_blank" rel="noopener">{{ include.ort }}</a>{% elsif include.ort_link %}<a href="{{ include.ort_link }}">{{ include.ort }}&nbsp;›</a>{% else %}{{ include.ort }}{% endif %}{% assign teil = true %}{% endif %}
-      {% if include.link %}{% if teil %} · {% endif %}{% if include.link contains "://" %}<a href="{{ include.link }}" target="_blank" rel="noopener">Infos</a>{% else %}<a href="{{ include.link }}">Infos&nbsp;›</a>{% endif %}{% endif %}
+      {% if include.ort %}{% if teil %} · {% endif %}{% if include.ort_link contains "://" %}<a href="{{ include.ort_link }}" target="_blank" rel="noopener">{{ include.ort }}</a>{% elsif include.ort_link %}<a href="{{ include.ort_link }}">{{ include.ort }}</a>{% else %}{{ include.ort }}{% endif %}{% assign teil = true %}{% endif %}
+      {% if include.link %}{% if teil %} · {% endif %}{% if include.link contains "://" %}<a href="{{ include.link }}" target="_blank" rel="noopener">Infos</a>{% else %}<a href="{{ include.link }}">Infos</a>{% endif %}{% endif %}
     </p>
     {% endif %}
   </div>
