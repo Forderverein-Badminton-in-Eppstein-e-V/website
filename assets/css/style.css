@@ -23,6 +23,8 @@
   /* kräftiges Wappen-Gold, für Buttons/Links */
   --accent-dark: #BC9930;
   /* Hover-Zustand des Akzents */
+  --wappen-rot: #B30A19;
+  /* Rot aus dem Wappen, sparsam für Hervorhebungen (z. B. Derby-Tag) */
 
   /* Typografie */
   --font-display: "Oswald", "Arial Narrow", sans-serif;
@@ -1410,8 +1412,13 @@ button:focus-visible {
 }
 
 .termin-label--derby {
-  background: var(--court-dark);
-  color: var(--accent);
+  background: var(--wappen-rot);
+  color: #fff;
+}
+
+/* Derby-Zeile zusätzlich mit rotem statt goldenem Rand links */
+.termin--derby {
+  border-left-color: var(--wappen-rot);
 }
 
 .termin-label--verein {

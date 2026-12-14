@@ -148,6 +148,8 @@ getestet werden**, nicht blind gepusht.
   alles als CSS-Variablen in `assets/css/style.css` zentral definiert.
   Angelehnt an die Farben im Vereinswappen, aber abgeschwächt/verfeinert
   gegenüber den reinen Wappenfarben.
+  Dazu sparsam das Wappen-Rot (`--wappen-rot`), aktuell nur für den
+  Derby-Tag in der Terminliste.
 - **Schrift:** "Oswald" (kondensiert, sportlich) für Überschriften/Nav,
   "Source Sans 3" für Fließtext – beide selbst gehostet (siehe unten).
 - **Wiederkehrendes Element:** gestrichelte Trennlinie (`.court-divider`)
