@@ -1,0 +1,24 @@
+{% comment %}
+  Eine Zeile der Terminliste. Parameter: datum, bis (optional), titel,
+  tag (Text), tag_art (CSS-Modifier: heim/auswaerts/derby/verein),
+  info (optional), link (optional).
+{% endcomment %}
+{% assign wochentage = "So,Mo,Di,Mi,Do,Fr,Sa" | split: "," %}
+{% assign wt = include.datum | date: "%w" | plus: 0 %}
+{% assign start_tag = include.datum | date: "%d." %}
+{% assign start_tm = include.datum | date: "%d.%m." %}
+{% if include.bis %}{% assign ende_tm = include.bis | date: "%d.%m." %}{% endif %}
+<li class="termin">
+  <p class="termin-datum">
+    <span class="termin-wochentag">{{ wochentage[wt] }}</span>
+    <span class="termin-tag-monat">{% if include.bis and ende_tm != start_tm %}{% assign m1 = include.datum | date: "%m" %}{% assign m2 = include.bis | date: "%m" %}{% if m1 == m2 %}{{ start_tag }}–{{ ende_tm }}{% else %}{{ start_tm }}–{{ ende_tm }}{% endif %}{% else %}{{ start_tm }}{% endif %}</span>
+  </p>
+  <div class="termin-body">
+    <h3 class="termin-titel">{{ include.titel }} <span class="termin-label termin-label--{{ include.tag_art }}">{{ include.tag }}</span></h3>
+    {% if include.info or include.link %}
+    <p class="termin-info">
+      {{ include.info }}{% if include.link %}{% if include.info %} · {% endif %}{% if include.link contains "://" %}<a href="{{ include.link }}" target="_blank" rel="noopener">Infos</a>{% else %}<a href="{{ include.link }}">Infos ›</a>{% endif %}{% endif %}
+    </p>
+    {% endif %}
+  </div>
+</li>

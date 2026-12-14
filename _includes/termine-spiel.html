@@ -1,0 +1,11 @@
+{% comment %}Ein Ligaspiel als Zeile der Terminliste (Parameter: spiel).{% endcomment %}
+{% assign sp = include.spiel %}
+{% case sp.art %}
+{% when "derby" %}{% assign sp_tag = "Derby" %}
+{% when "auswaerts" %}{% assign sp_tag = "Auswärts" %}
+{% else %}{% assign sp_tag = "Heim" %}
+{% endcase %}
+{% assign sp_titel = sp.heim | append: " vs. " | append: sp.gast %}
+{% if sp.zeit %}{% assign sp_info = sp.zeit | append: " Uhr" %}{% else %}{% assign sp_info = nil %}{% endif %}
+{% assign sp_link = sp.link_url | default: "https://badhub.de/bvrp/verein.php?id=1192" %}
+{% include termin-zeile.html datum=sp.datum titel=sp_titel tag=sp_tag tag_art=sp.art info=sp_info link=sp_link %}

@@ -1,0 +1,132 @@
+# Kommende Ligaspiele aller Mannschaften (Heim und Auswärts) für die
+# Terminliste auf der Startseite.
+#
+# WIRD AUTOMATISCH GESCHRIEBEN von der wöchentlichen Routine
+# "TSV Eppstein Badminton - Ergebnischeck" (montags) aus der
+# Badhub-API und bei jedem Lauf komplett neu erzeugt. Handänderungen
+# werden beim nächsten Lauf überschrieben – eigene Termine gehören in
+# _data/ankuendigungen.yml.
+#
+# Die Website zeigt daraus pro Mannschaft nur das nächste Spiel (ein
+# Derby nur einmal), siehe _includes/ankuendigungen.html.
+#
+# - "stand": Datum des Laufs. Ändert sich bei jedem Lauf, damit immer ein
+#   Commit (und damit ein neuer Build) entsteht und Vergangenes
+#   verschwindet. Wird NICHT auf der Seite angezeigt.
+# - "spiele": alle kommenden Spiele, nach Datum und Uhrzeit sortiert.
+#   Pro Spiel:
+#   datum    - YYYY-MM-DD
+#   zeit     - optional "HH:MM" (weglassen, wenn unbekannt/00:00)
+#   heim     - tatsächlicher Gastgeber (eigene Mannschaften als "Team 1/2/3")
+#   gast     - Gastmannschaft (dito)
+#   art      - heim | auswaerts | derby (aus Sicht von TSV Eppstein)
+#   teams    - Liste der beteiligten eigenen Mannschaften, z. B. ["Team 2"]
+#   link_url - optional, Seite der Begegnung; fehlt er, verlinkt "Infos"
+#              die Badhub-Vereinsseite
+
+stand: 2026-12-14
+
+spiele:
+  - datum: 2027-01-07
+    zeit: "19:00"
+    heim: "Team 2"
+    gast: "Team 3"
+    art: derby
+    teams: ["Team 2", "Team 3"]
+
+  - datum: 2027-01-14
+    zeit: "19:00"
+    heim: "Team 3"
+    gast: "SG Friesenheim"
+    art: heim
+    teams: ["Team 3"]
+
+  - datum: 2027-01-16
+    heim: "Team 2"
+    gast: "TuS Neuhofen IV"
+    art: heim
+    teams: ["Team 2"]
+
+  - datum: 2027-01-23
+    zeit: "18:00"
+    heim: "ASV Waldsee II"
+    gast: "Team 1"
+    art: auswaerts
+    teams: ["Team 1"]
+
+  - datum: 2027-02-13
+    zeit: "17:30"
+    heim: "Team 1"
+    gast: "BV Kaiserslautern III"
+    art: heim
+    teams: ["Team 1"]
+
+  - datum: 2027-02-20
+    zeit: "15:00"
+    heim: "TV Pfortz-Maximiliansau"
+    gast: "Team 1"
+    art: auswaerts
+    teams: ["Team 1"]
+
+  - datum: 2027-02-20
+    zeit: "16:00"
+    heim: "Team 3"
+    gast: "ASV Waldsee III"
+    art: heim
+    teams: ["Team 3"]
+
+  - datum: 2027-03-06
+    zeit: "16:00"
+    heim: "Team 2"
+    gast: "SG Friesenheim"
+    art: heim
+    teams: ["Team 2"]
+
+  - datum: 2027-03-06
+    zeit: "18:00"
+    heim: "Team 1"
+    gast: "DJK Eintracht Ludwigshafen"
+    art: heim
+    teams: ["Team 1"]
+
+  - datum: 2027-03-07
+    zeit: "10:00"
+    heim: "TuS Neuhofen IV"
+    gast: "Team 3"
+    art: auswaerts
+    teams: ["Team 3"]
+
+  - datum: 2027-03-13
+    zeit: "16:00"
+    heim: "Team 2"
+    gast: "Post SV Ludwigshafen II"
+    art: heim
+    teams: ["Team 2"]
+
+  - datum: 2027-03-13
+    zeit: "17:30"
+    heim: "TV Roßbach"
+    gast: "Team 1"
+    art: auswaerts
+    teams: ["Team 1"]
+
+  - datum: 2027-03-20
+    zeit: "15:00"
+    heim: "Post SV Ludwigshafen II"
+    gast: "Team 3"
+    art: auswaerts
+    teams: ["Team 3"]
+
+  - datum: 2027-03-20
+    zeit: "16:00"
+    heim: "ASV Waldsee III"
+    gast: "Team 2"
+    art: auswaerts
+    teams: ["Team 2"]
+
+  - datum: 2027-03-20
+    zeit: "18:30"
+    heim: "Team 1"
+    gast: "SG Speyer/Römerberg"
+    art: heim
+    teams: ["Team 1"]

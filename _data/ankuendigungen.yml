@@ -1,43 +1,47 @@
-# Termin-Ankündigungen auf der Startseite (Karten oben in der
-# Inhaltsspalte, direkt unter dem Hero), z. B. für Turniere, die wir selbst
-# ausrichten. Ausgabe über _includes/ankuendigungen.html. 
+# Eigene Termine für die Terminliste auf der Startseite (z. B. Turniere,
+# die wir selbst ausrichten, Vereinsfeiern). Ausgabe über
+# _includes/ankuendigungen.html, zusammen mit dem jeweils nächsten Spiel
+# jeder Mannschaft (_data/spiele.yml) nach Datum sortiert.
 #
-# - Beliebig viele Einträge, sie erscheinen in dieser Reihenfolge untereinander.
-# - Karte bewusst kompakt: "tage" + "monat" (kurz, z. B. "Apr 2027") im
-#   Datumsfeld, daneben "titel" und eine Zeile "info" mit dem Link "Infos".
-#   Beide Texte kurz halten, Details stehen auf der verlinkten Seite.
-# - "bis": Ab dem Tag danach wird der Eintrag beim nächsten Build
-#   automatisch ausgeblendet (alte Einträge dürfen also stehen bleiben).
-# - "link_url": extern (https://...) öffnet in neuem Fenster mit
-#   Extern-Symbol, intern root-relativ mit führendem Slash (/seite.html).
-#   Hat die Zielseite keinen Anker, kann man per Text-Fragment direkt zu
-#   einer Textstelle springen: URL + "#:~:text=<eindeutiger Text>" (Komma,
-#   Bindestrich und & im Text müssen als %2C, %2D bzw. %26 kodiert sein).
+# - Alle nicht abgelaufenen Einträge werden IMMER angezeigt, egal wie weit
+#   sie in der Zukunft liegen – also erst eintragen, wenn sie auf die
+#   Startseite sollen.
+# - "datum": (erster) Tag des Termins, YYYY-MM-DD.
+# - "bis": optional, letzter Tag bei mehrtägigen Terminen. Ab dem Tag
+#   danach (bzw. nach "datum") wird der Eintrag beim nächsten Build
+#   automatisch ausgeblendet – alte Einträge dürfen stehen bleiben.
+# - "titel": kurz halten.
+# - "typ": optional, Text des Tags hinter dem Titel (z. B. "Turnier");
+#   ohne Angabe "Verein".
+# - "info": optional, eine kurze Zeile (Uhrzeit, Ort, ...).
+# - "link_url": optional, Link "Infos". Extern (https://...) öffnet in
+#   neuem Fenster mit Extern-Symbol, intern root-relativ mit führendem
+#   Slash (/seite.html). Hat die Zielseite keinen Anker, kann man per
+#   Text-Fragment direkt zu einer Textstelle springen: URL +
+#   "#:~:text=<eindeutiger Text>" (Komma, Bindestrich und & im Text
+#   müssen als %2C, %2D bzw. %26 kodiert sein).
 
-- bis: 2026-12-12
-  tage: "12."
-  monat: "Dez 2026"
+- datum: 2026-12-12
   titel: "Weihnachtsfeier"
   info: "18:30 Uhr im „Ebbes“"
   link_url: "https://www.restaurant-ebbes.de"
 
-- bis: 2026-12-17
-  tage: "17."
-  monat: "Dez 2026"
+- datum: 2026-12-17
   titel: "Schleifchenturnier"
+  typ: "Turnier"
   info: "17:30–19:00 Uhr"
 
-- bis: 2027-04-18
-  tage: "17.–18."
-  monat: "Apr 2027"
+- datum: 2027-04-17
+  bis: 2027-04-18
   titel: "Jugendturnier U17 &amp; U19"
+  typ: "Turnier"
   info: "1. Verbandsrangliste"
   link_url: "https://badminton-rlp.de/spielbetrieb/turniere/verbandsturniere-u19#:~:text=17./18.04.2027"
 
 # Beispiel für einen weiteren Eintrag (zum Aktivieren "#" entfernen):
-# - bis: 2027-06-20
-#   tage: "19.–20."
-#   monat: "Jun 2027"
+# - datum: 2027-06-19
+#   bis: 2027-06-20
 #   titel: "Stadtmeisterschaft"
+#   typ: "Turnier"
 #   info: "Offenes Turnier in der Isenachsporthalle"
 #   link_url: "/spielbetrieb-turniere.html"

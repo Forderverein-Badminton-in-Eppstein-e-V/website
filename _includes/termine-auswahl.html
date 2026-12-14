@@ -1,0 +1,37 @@
+{% comment %}
+  Ermittelt die Einträge der Terminliste auf der Startseite (Variablen werden
+  für aktuelles.html und ankuendigungen.html gesetzt):
+  - termine_eigene: nicht abgelaufene Einträge aus _data/ankuendigungen.yml
+    (nach "datum" sortiert; abgelaufen = "bis" bzw. "datum" vor Build-Datum)
+  - termine_spiele: pro Mannschaft das nächste Spiel aus _data/spiele.yml
+    (Reihenfolge wie in der Datei, also nach Datum/Uhrzeit). Ein Derby zählt
+    für beide beteiligten Mannschaften und erscheint nur einmal.
+  - termine_anzahl: Summe aus beidem
+{% endcomment %}
+{% assign heute = site.time | date: "%Y-%m-%d" %}
+
+{% assign termine_eigene = "" | split: "" %}
+{% assign eigene_sortiert = site.data.ankuendigungen | sort: "datum" %}
+{% for n in eigene_sortiert %}
+{% assign ende = n.bis | default: n.datum | date: "%Y-%m-%d" %}
+{% if heute <= ende %}{% assign termine_eigene = termine_eigene | push: n %}{% endif %}
+{% endfor %}
+
+{% assign termine_spiele = "" | split: "" %}
+{% assign abgedeckt = "|" %}
+{% for sp in site.data.spiele.spiele %}
+{% assign d = sp.datum | date: "%Y-%m-%d" %}
+{% if heute <= d %}
+{% assign neu = false %}
+{% for t in sp.teams %}
+{% assign schluessel = "|" | append: t | append: "|" %}
+{% unless abgedeckt contains schluessel %}{% assign neu = true %}{% endunless %}
+{% endfor %}
+{% if neu %}
+{% assign termine_spiele = termine_spiele | push: sp %}
+{% for t in sp.teams %}{% assign abgedeckt = abgedeckt | append: t | append: "|" %}{% endfor %}
+{% endif %}
+{% endif %}
+{% endfor %}
+
+{% assign termine_anzahl = termine_eigene.size | plus: termine_spiele.size %}

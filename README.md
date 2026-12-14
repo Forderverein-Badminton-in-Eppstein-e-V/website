@@ -34,14 +34,14 @@ automatisch von GitHub aus den Quelldateien zu fertigem HTML gebaut (siehe
 │   ├── footer.html              ← Vereinsinfos + rechtliche Links
 │   ├── sidebar-trainingszeiten.html  ← Trainingszeiten-Box (Modul für Sidebar)
 │   ├── aktuelles.html          ← Startseiten-Box "Termine + News"
-│   ├── ankuendigungen.html     ← Termin-Karten darin (aus _data/ankuendigungen.yml)
+│   ├── ankuendigungen.html     ← Terminliste darin (+ termine-auswahl/-spiel, termin-zeile)
 │   └── schema-sportsclub.html  ← strukturierte Daten (JSON-LD, schema.org/SportsClub)
 ├── _data/
 │   ├── nav.yml                 ← Navigationsstruktur (an EINER Stelle pflegen)
 │   ├── mannschaften.yml        ← Mannschaftsdaten (Liga, Links, Kader)
 │   ├── sponsoren.yml           ← Sponsoren-Liste
-│   ├── ankuendigungen.yml      ← Termin-Ankündigungen auf der Startseite (z. B. eigene Turniere)
-│   ├── heimspiele.yml          ← kommende Heimspiele (automatisch von der Ergebnischeck-Routine)
+│   ├── ankuendigungen.yml      ← eigene Termine für die Startseite (z. B. Turniere)
+│   ├── spiele.yml              ← kommende Ligaspiele (automatisch von der Ergebnischeck-Routine)
 │   └── gallery.yml             ← Bild-Daten für die Galerie-Seiten
 ├── _config.yml                 ← Jekyll-Konfiguration (Plugins, Vereins-Kennzahlen, SEO)
 ├── _posts/
@@ -277,41 +277,45 @@ Datenquelle: `_data/sponsoren.yml` – ein Eintrag pro Sponsor (`name`,
 ### Termine & News auf der Startseite ("Aktuelles")
 
 Unter Willkommenstext + Trainingszeiten steht eine cremefarbene Box
-(`_includes/aktuelles.html`): links die Termin-Karten, rechts die 3
-neuesten News (Titel + Datum). Gibt es keinen aktiven Termin, nehmen die
-News die volle Breite ein.
+(`_includes/aktuelles.html`): links die Terminliste ("Termine & Spiele"),
+rechts die 3 neuesten News (Titel + Datum). Gibt es keinen aktiven
+Termin, nehmen die News die volle Breite ein.
 
-Termine: Datenquelle `_data/ankuendigungen.yml`, Karten-Markup in
-`_includes/ankuendigungen.html`. Gedacht für Termine, die wir selbst
-ausrichten (Jugendturnier, Stadtmeisterschaft …). Pro Eintrag: `bis`
-(Datum, danach wird die Karte beim nächsten Build ausgeblendet), `tage` +
-`monat` (goldenes Datumsfeld links, Monat kurz wie "Apr 2027"), `titel`,
-`info` (eine kurze Zeile) und optional `link_url`. Die Karten sind bewusst
-flach gehalten, damit auch 2–3 Termine nicht zu lang werden – Texte kurz
-halten, Details stehen auf der verlinkten Seite. Nur "Infos" ist
-verlinkt; externe URLs öffnen in neuem Fenster (mit Extern-Symbol),
-interne Pfade root-relativ.
-Wichtig: Das Ausblenden passiert nur beim Build – nach Ablauf eines
-Termins wird die Karte also erst mit dem nächsten Push entfernt.
+Die Terminliste ist eine weiße Liste mit einer Zeile pro Termin
+(Wochentag + Datum, Titel mit farbigem Tag, darunter eine Info-Zeile mit
+Link "Infos"). Sie mischt zwei Quellen, gemeinsam nach Datum sortiert:
 
-Zusätzlich zeigt der Bereich automatisch den **nächsten Heimspieltag**
-(Datenquelle `_data/heimspiele.yml`, Karte in
-`_includes/heimspieltag-karte.html`). Die Datei schreibt ausschließlich
-die Ergebnischeck-Routine (siehe unten) bei jedem Lauf komplett neu –
-nicht von Hand bearbeiten, eigene Termine gehören in
-`ankuendigungen.yml`. Gezeigt wird nur der erste Spieltag, dessen Datum
-nicht in der Vergangenheit liegt; er wird chronologisch zwischen die
-Ankündigungen (nach deren `bis`) einsortiert. Pro Spiel zeigt die Karte
-die Paarung als Titel ("Team 2 vs. SG Friesenheim"; eigene Mannschaften
-immer als "Team x") und darunter Uhrzeit + Link "Badhub" (optionales
-Feld `link_url` des Spiels, sonst die Badhub-Vereinsseite). Jedes Spiel
-bekommt eine eigene Karte (mit Datum), damit alle Karten gleich hoch
-bleiben.
-Solange ein Heimspieltag angezeigt wird, heißt die Überschrift
-"Termine & Heimspiele", sonst nur "Termine". Das Feld `stand` (Datum des
-Laufs) wird nicht angezeigt, sorgt aber dafür, dass jeder Lauf einen
-Commit und damit einen neuen Build auslöst, sodass abgelaufene Karten
-spätestens nach einer Woche verschwinden.
+- **Eigene Termine** aus `_data/ankuendigungen.yml` (Turniere,
+  Vereinsfeiern …), von Hand gepflegt. Pro Eintrag: `datum` (erster Tag),
+  optional `bis` (letzter Tag bei mehrtägigen Terminen), `titel`, optional
+  `typ` (Text des Tags, Standard "Verein"), optional `info` (eine kurze
+  Zeile) und optional `link_url`. Alle nicht abgelaufenen Einträge werden
+  **immer** angezeigt, egal wie weit in der Zukunft – also erst eintragen,
+  wenn sie auf die Startseite sollen.
+- **Das nächste Spiel jeder Mannschaft** aus `_data/spiele.yml`. Die Datei
+  enthält alle kommenden Ligaspiele (Heim und Auswärts) und wird
+  ausschließlich von der Ergebnischeck-Routine (siehe unten) bei jedem
+  Lauf komplett neu geschrieben – nicht von Hand bearbeiten. Die Website
+  wählt beim Build pro Mannschaft das nächste Spiel aus; ein Derby zählt
+  für beide Mannschaften und erscheint nur einmal. Titel "Heim vs. Gast"
+  (tatsächlicher Gastgeber zuerst, eigene Mannschaften als "Team x"), Tag
+  "Heim", "Auswärts" oder "Derby", Info-Zeile mit Uhrzeit und "Infos"
+  (Feld `link_url` des Spiels, sonst die Badhub-Vereinsseite).
+  Mannschaften werden nicht fest verdrahtet – ein neues "Team 4" in der
+  Datei erscheint automatisch.
+
+Logik in `_includes/termine-auswahl.html` (Auswahl),
+`_includes/ankuendigungen.html` (Liste/Sortierung),
+`_includes/termine-spiel.html` und `_includes/termin-zeile.html` (Zeile).
+Die Überschrift heißt "Termine & Spiele", solange mindestens ein Spiel
+angezeigt wird, sonst "Termine". Externe Links öffnen in neuem Fenster
+(mit Extern-Symbol), interne Pfade root-relativ.
+
+Wichtig: Was angezeigt wird, entscheidet sich nur beim Build. Deshalb
+schreibt die Routine `spiele.yml` bei jedem Lauf mit neuem Feld `stand`
+(Datum des Laufs, wird nicht angezeigt) – so entsteht jede Woche ein
+Commit und damit ein Build, und Vergangenes verschwindet spätestens nach
+einer Woche.
 
 ### Globale Vereins-Kennzahlen (`_config.yml`)
 
@@ -509,8 +513,8 @@ nur über die GitHub-API bzw. `raw.githubusercontent.com`, s. u.). Für
 Eine geplante Claude-Code-Routine ("TSV Eppstein Badminton -
 Ergebnischeck", montags) holt die Ligaergebnisse der Woche und legt
 daraus einen News-Post in `_posts/` an. Außerdem schreibt sie bei jedem
-Lauf `_data/heimspiele.yml` neu (kommende Heimspiele für die
-Termin-Karte, immer mit Commit, siehe "Termine & News auf der
+Lauf `_data/spiele.yml` neu (kommende Ligaspiele für die
+Terminliste, immer mit Commit, siehe "Termine & News auf der
 Startseite"). Der Prompt der Routine wird in
 claude.ai bei den geplanten Tasks gepflegt, nicht hier im Repo.
 

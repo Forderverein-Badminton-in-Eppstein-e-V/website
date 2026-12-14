@@ -1,28 +1,19 @@
 {% comment %}
   "Aktuelles"-Bereich der Startseite: cremefarbene Box (Inhaltsbreite)
-  unter Willkommenstext + Trainingszeiten. Links die Termin-Karten aus _data/ankuendigungen.yml (nur nicht abgelaufene, siehe
-  "bis") plus der nächste Heimspieltag aus _data/heimspiele.yml, rechts die neuesten News. Gibt es keinen aktiven Termin, nehmen die
+  unter Willkommenstext + Trainingszeiten. Links die Terminliste (eigene Termine aus _data/ankuendigungen.yml
+  plus das nächste Spiel jeder Mannschaft aus _data/spiele.yml), rechts die neuesten News. Gibt es keinen aktiven Termin, nehmen die
   News die volle Breite ein.
 {% endcomment %}
-{% assign heute = site.time | date: "%Y-%m-%d" %}
-{% assign termine_aktiv = 0 %}
-{% for n in site.data.ankuendigungen %}
-{% assign bis = n.bis | date: "%Y-%m-%d" %}
-{% if heute <= bis %}{% assign termine_aktiv = termine_aktiv | plus: 1 %}{% endif %}
-{% endfor %}
-{% for s in site.data.heimspiele.spieltage %}
-{% assign d = s.datum | date: "%Y-%m-%d" %}
-{% if heute <= d %}{% assign termine_aktiv = termine_aktiv | plus: 1 %}{% assign heimspiel_aktiv = true %}{% break %}{% endif %}
-{% endfor %}
+{% include termine-auswahl.html %}
 {% assign neueste_news = site.posts | slice: 0, 3 %}
-{% if termine_aktiv > 0 or neueste_news.size > 0 %}
+{% if termine_anzahl > 0 or neueste_news.size > 0 %}
 <div class="container">
 <section class="aktuelles" aria-label="Aktuelles">
-  <div class="aktuelles-grid{% if termine_aktiv == 0 %} aktuelles-grid--nur-news{% endif %}">
-    {% if termine_aktiv > 0 %}
+  <div class="aktuelles-grid{% if termine_anzahl == 0 %} aktuelles-grid--nur-news{% endif %}">
+    {% if termine_anzahl > 0 %}
     <div class="aktuelles-spalte">
       <div class="aktuelles-kopf">
-        <h2>Termine{% if heimspiel_aktiv %} &amp; Heimspiele{% endif %}</h2>
+        <h2>Termine{% if termine_spiele.size > 0 %} &amp; Spiele{% endif %}</h2>
       </div>
       {% include ankuendigungen.html %}
     </div>

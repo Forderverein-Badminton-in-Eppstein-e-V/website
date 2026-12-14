@@ -1,42 +1,24 @@
 {% comment %}
-  Termin-Karten auf der Startseite. Zwei Quellen:
-  - _data/ankuendigungen.yml: eigene Termine (z. B. Turniere), von Hand gepflegt.
-    Einträge, deren "bis"-Datum vor dem Build-Datum liegt, werden ausgeblendet.
-  - _data/heimspiele.yml: von der Ergebnischeck-Routine geschrieben. Gezeigt
-    wird nur der nächste nicht vergangene Heimspieltag, chronologisch passend
-    zwischen die Ankündigungen einsortiert (verglichen mit deren "bis").
-  Eingebunden in _includes/aktuelles.html.
+  Terminliste der Startseite: eigene Termine (_data/ankuendigungen.yml) und
+  das nächste Spiel jeder Mannschaft (_data/spiele.yml), gemeinsam nach Datum
+  sortiert. Auswahl siehe termine-auswahl.html (muss vorher eingebunden
+  sein), Zeilen-Markup in termin-zeile.html. Eingebunden in aktuelles.html.
 {% endcomment %}
-{% assign heute = site.time | date: "%Y-%m-%d" %}
-{% assign heimspieltag = nil %}
-{% for s in site.data.heimspiele.spieltage %}
-{% assign d = s.datum | date: "%Y-%m-%d" %}
-{% if heute <= d %}{% assign heimspieltag = s %}{% assign heimspiel_datum = d %}{% break %}{% endif %}
-{% endfor %}
-{% assign heimspiel_gezeigt = false %}
-<div class="events">
-  {% for n in site.data.ankuendigungen %}
-  {% assign bis = n.bis | date: "%Y-%m-%d" %}
-  {% if heute <= bis %}
-  {% if heimspieltag and heimspiel_gezeigt == false and heimspiel_datum < bis %}
-  {% include heimspieltag-karte.html spieltag=heimspieltag %}
-  {% assign heimspiel_gezeigt = true %}
-  {% endif %}
-  <div class="event">
-    <p class="event-date">
-      <span class="event-days">{{ n.tage }}</span>
-      <span class="event-month">{{ n.monat }}</span>
-    </p>
-    <div class="event-body">
-      <h3 class="event-title">{{ n.titel }}</h3>
-      <p class="event-info">
-        {{ n.info }}{% if n.link_url %}{% if n.info %} · {% endif %}{% if n.link_url contains "://" %}<a class="event-more" href="{{ n.link_url }}" target="_blank" rel="noopener">Infos</a>{% else %}<a class="event-more" href="{{ n.link_url }}">Infos ›</a>{% endif %}{% endif %}
-      </p>
-    </div>
-  </div>
-  {% endif %}
+{% assign spiel_i = 0 %}
+<ul class="termine">
+  {% for n in termine_eigene %}
+  {% assign n_datum = n.datum | date: "%Y-%m-%d" %}
+  {% for sp in termine_spiele offset: spiel_i %}
+  {% assign sp_datum = sp.datum | date: "%Y-%m-%d" %}
+  {% if sp_datum <= n_datum %}
+  {% include termine-spiel.html spiel=sp %}
+  {% assign spiel_i = spiel_i | plus: 1 %}
+  {% else %}{% break %}{% endif %}
   {% endfor %}
-  {% if heimspieltag and heimspiel_gezeigt == false %}
-  {% include heimspieltag-karte.html spieltag=heimspieltag %}
-  {% endif %}
-</div>
+  {% assign n_typ = n.typ | default: "Verein" %}
+  {% include termin-zeile.html datum=n.datum bis=n.bis titel=n.titel tag=n_typ tag_art="verein" info=n.info link=n.link_url %}
+  {% endfor %}
+  {% for sp in termine_spiele offset: spiel_i %}
+  {% include termine-spiel.html spiel=sp %}
+  {% endfor %}
+</ul>

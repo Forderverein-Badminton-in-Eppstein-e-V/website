@@ -1243,7 +1243,8 @@ button:focus-visible {
 /* -------------------- "Aktuelles" (Startseite, cremefarbene Box) --------------------
    Markup in _includes/aktuelles.html, sitzt zwischen dem oberen Teil
    (Willkommen + Trainingszeiten) und dem Rest der Startseite. Links
-   Termin-Karten (_data/ankuendigungen.yml, _includes/ankuendigungen.html),
+   Terminliste (_data/ankuendigungen.yml + _data/spiele.yml,
+   _includes/ankuendigungen.html),
    rechts die neuesten News. Ohne aktiven Termin nehmen die News die volle
    Breite ein. */
 .aktuelles {
@@ -1260,7 +1261,7 @@ button:focus-visible {
 
 .aktuelles-grid {
   display: grid;
-  grid-template-columns: 1fr 1.7fr;
+  grid-template-columns: 1.25fr 1fr;
   gap: 2.5rem;
   align-items: start;
 }
@@ -1295,82 +1296,127 @@ button:focus-visible {
   }
 }
 
-/* Termin-Karten: flach und waagerecht - links goldenes Datumsfeld,
-   rechts Titel + eine Info-Zeile mit Link. Bleibt auch bei 2-3 Terminen kurz. */
-.events {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.event {
-  display: flex;
-  align-items: stretch;
+/* Terminliste: weiße Liste mit einer Zeile pro Termin - links Wochentag +
+   Datum, rechts Titel mit Tag (Heim/Auswärts/Derby/Verein/Turnier) und
+   darunter eine Info-Zeile mit Link. Markup: _includes/termin-zeile.html */
+.termine {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
   border-radius: 6px;
   overflow: hidden;
-  background: var(--court-dark);
-  color: #fff;
 }
 
-.event p {
+.termin {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1.1rem;
+  border-left: 4px solid var(--accent);
+}
+
+.termin + .termin {
+  border-top: 1px solid var(--line);
+}
+
+.termin p {
   margin: 0;
 }
 
-.event .event-date {
-  flex: 0 0 5.4rem;
+@media (max-width: 600px) {
+  .termin {
+    gap: 0.75rem;
+    padding: 0.65rem 0.8rem;
+  }
+}
+
+.termin-datum {
+  flex: 0 0 4.4rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem 0.4rem;
-  background: var(--accent);
-  color: var(--court-dark);
   font-family: var(--font-display);
-  text-align: center;
   line-height: 1.15;
 }
 
-.event-days {
-  font-size: 1.1rem;
+.termin-wochentag {
+  font-size: 0.75rem;
   font-weight: 600;
-}
-
-.event-month {
-  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  color: var(--ink-soft);
 }
 
-.event-body {
+.termin-tag-monat {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--court-dark);
+  white-space: nowrap;
+}
+
+.termin-body {
   flex: 1;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0.6rem 1rem;
 }
 
-.event .event-title {
-  color: #fff;
-  font-size: 1.05rem;
-  margin: 0 0 0.1rem;
+.termin .termin-titel {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
 }
 
-.event .event-info {
+.termin-info {
+  margin-top: 0.1rem;
   font-size: 0.88rem;
-  color: #dfe6f1;
+  color: var(--ink-soft);
 }
 
-.event a.event-more {
-  color: var(--accent);
+.termin-info a {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.event a.event-more:hover,
-.event a.event-more:focus-visible {
+/* Kleiner Tag hinter dem Titel */
+.termin-label {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+.termin-label--heim {
+  background: var(--court);
   color: #fff;
+}
+
+.termin-label--auswaerts {
+  background: transparent;
+  color: var(--court);
+  box-shadow: inset 0 0 0 1px var(--court);
+}
+
+.termin-label--derby {
+  background: var(--court-dark);
+  color: var(--accent);
+}
+
+.termin-label--verein {
+  background: var(--accent);
+  color: var(--court-dark);
 }
 
 /* News-Teaser: weiße Karten auf dem cremefarbenen Streifen, ganze Karte ist der Link */
