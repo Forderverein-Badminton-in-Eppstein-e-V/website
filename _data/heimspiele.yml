@@ -12,7 +12,7 @@
 # - "spieltage": alle kommenden Heimspiele, nach Datum gruppiert und
 #   sortiert. Angezeigt wird nur der nächste nicht vergangene Spieltag
 #   (siehe _includes/ankuendigungen.html).
-# - Pro Spiel: "heim" (eigene Mannschaft, z. B. "2. Mannschaft"), "gast"
+# - Pro Spiel: "heim" (eigene Mannschaft als "Team 1", "Team 2", "Team 3"), "gast"
 #   (Gegner wie im Spielplan; bei Derby die andere eigene Mannschaft) und
 #   optional "zeit" ("HH:MM", weglassen wenn unbekannt).
 
@@ -21,50 +21,50 @@ stand: 2026-12-14
 spieltage:
   - datum: 2027-01-07
     spiele:
-      - heim: "2. Mannschaft"
-        gast: "3. Mannschaft"
+      - heim: "Team 2"
+        gast: "Team 3"
         zeit: "19:00"
 
   - datum: 2027-01-14
     spiele:
-      - heim: "3. Mannschaft"
+      - heim: "Team 3"
         gast: "SG Friesenheim"
         zeit: "19:00"
 
   - datum: 2027-01-16
     spiele:
-      - heim: "2. Mannschaft"
+      - heim: "Team 2"
         gast: "TuS Neuhofen IV"
 
   - datum: 2027-02-13
     spiele:
-      - heim: "1. Mannschaft"
+      - heim: "Team 1"
         gast: "BV Kaiserslautern III"
         zeit: "17:30"
 
   - datum: 2027-02-20
     spiele:
-      - heim: "3. Mannschaft"
+      - heim: "Team 3"
         gast: "ASV Waldsee III"
         zeit: "16:00"
 
   - datum: 2027-03-06
     spiele:
-      - heim: "2. Mannschaft"
+      - heim: "Team 2"
         gast: "SG Friesenheim"
         zeit: "16:00"
-      - heim: "1. Mannschaft"
+      - heim: "Team 1"
         gast: "DJK Eintracht Ludwigshafen"
         zeit: "18:00"
 
   - datum: 2027-03-13
     spiele:
-      - heim: "2. Mannschaft"
+      - heim: "Team 2"
         gast: "Post SV Ludwigshafen II"
         zeit: "16:00"
 
   - datum: 2027-03-20
     spiele:
-      - heim: "1. Mannschaft"
+      - heim: "Team 1"
         gast: "SG Speyer/Römerberg"
         zeit: "18:30"

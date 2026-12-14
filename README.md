@@ -301,8 +301,12 @@ die Ergebnischeck-Routine (siehe unten) bei jedem Lauf komplett neu –
 nicht von Hand bearbeiten, eigene Termine gehören in
 `ankuendigungen.yml`. Gezeigt wird nur der erste Spieltag, dessen Datum
 nicht in der Vergangenheit liegt; er wird chronologisch zwischen die
-Ankündigungen (nach deren `bis`) einsortiert. Mehrere Spiele am selben
-Tag erscheinen als ein "Heimspieltag". Das Feld `stand` (Datum des
+Ankündigungen (nach deren `bis`) einsortiert. Die Karte hat bewusst
+keinen Titel und keinen Link, nur eine Zeile pro Spiel ("Team 2 –
+SG Friesenheim · 16:00 Uhr"; eigene Mannschaften immer als "Team x");
+mehrere Spiele am selben Tag stehen untereinander auf einer Karte.
+Solange ein Heimspieltag angezeigt wird, heißt die Überschrift
+"Termine & Heimspiele", sonst nur "Termine". Das Feld `stand` (Datum des
 Laufs) wird nicht angezeigt, sorgt aber dafür, dass jeder Lauf einen
 Commit und damit einen neuen Build auslöst, sodass abgelaufene Karten
 spätestens nach einer Woche verschwinden.

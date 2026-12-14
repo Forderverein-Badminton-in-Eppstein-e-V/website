@@ -12,7 +12,7 @@
 {% endfor %}
 {% for s in site.data.heimspiele.spieltage %}
 {% assign d = s.datum | date: "%Y-%m-%d" %}
-{% if heute <= d %}{% assign termine_aktiv = termine_aktiv | plus: 1 %}{% break %}{% endif %}
+{% if heute <= d %}{% assign termine_aktiv = termine_aktiv | plus: 1 %}{% assign heimspiel_aktiv = true %}{% break %}{% endif %}
 {% endfor %}
 {% assign neueste_news = site.posts | slice: 0, 3 %}
 {% if termine_aktiv > 0 or neueste_news.size > 0 %}
@@ -22,7 +22,7 @@
     {% if termine_aktiv > 0 %}
     <div class="aktuelles-spalte">
       <div class="aktuelles-kopf">
-        <h2>Termine</h2>
+        <h2>Termine{% if heimspiel_aktiv %} &amp; Heimspiele{% endif %}</h2>
       </div>
       {% include ankuendigungen.html %}
     </div>
