@@ -14,7 +14,8 @@
 # - "typ": optional, Text des Tags hinter dem Titel (z. B. "Turnier");
 #   ohne Angabe "Verein".
 # - "info": optional, eine kurze Zeile (Uhrzeit, Ort, ...).
-# - "link_url": optional, Link "Infos". Extern (https://...) öffnet in
+# - "link_url": optional, Link "Infos". Fehlt er bei typ "Turnier", wird
+#   automatisch unsere Hallenseite verlinkt. Extern (https://...) öffnet in
 #   neuem Fenster mit Extern-Symbol, intern root-relativ mit führendem
 #   Slash (/seite.html). Hat die Zielseite keinen Anker, kann man per
 #   Text-Fragment direkt zu einer Textstelle springen: URL +

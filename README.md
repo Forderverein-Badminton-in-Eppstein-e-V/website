@@ -291,7 +291,8 @@ Link "Infos"). Sie mischt zwei Quellen, gemeinsam nach Datum sortiert:
   `typ` (Text des Tags, Standard "Verein"), optional `info` (eine kurze
   Zeile) und optional `link_url`. Alle nicht abgelaufenen Einträge werden
   **immer** angezeigt, egal wie weit in der Zukunft – also erst eintragen,
-  wenn sie auf die Startseite sollen.
+  wenn sie auf die Startseite sollen. Turniere ohne `link_url` verlinken
+  automatisch unsere Hallenseite.
 - **Das nächste Spiel jeder Mannschaft** aus `_data/spiele.yml`. Die Datei
   enthält alle kommenden Ligaspiele (Heim und Auswärts) und wird
   ausschließlich von der Ergebnischeck-Routine (siehe unten) bei jedem
@@ -299,8 +300,10 @@ Link "Infos"). Sie mischt zwei Quellen, gemeinsam nach Datum sortiert:
   wählt beim Build pro Mannschaft das nächste Spiel aus; ein Derby zählt
   für beide Mannschaften und erscheint nur einmal. Titel "Heim vs. Gast"
   (tatsächlicher Gastgeber zuerst, eigene Mannschaften als "Team x"), Tag
-  "Heim", "Auswärts" oder "Derby", Info-Zeile mit Uhrzeit und "Infos"
-  (Feld `link_url` des Spiels, sonst die Badhub-Vereinsseite).
+  "Heim", "Auswärts" oder "Derby", Info-Zeile mit Uhrzeit und "Infos":
+  bei Auswärtsspielen die Badhub-Seite der gegnerischen Halle
+  (`https://badhub.de/bvrp/halle/<halle_id>`, ohne `halle_id` kein Link),
+  bei Heim- und Derbyspielen unsere Hallenseite.
   Mannschaften werden nicht fest verdrahtet – ein neues "Team 4" in der
   Datei erscheint automatisch.
 

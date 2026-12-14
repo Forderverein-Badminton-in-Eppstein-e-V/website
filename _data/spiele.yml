@@ -21,8 +21,11 @@
 #   gast     - Gastmannschaft (dito)
 #   art      - heim | auswaerts | derby (aus Sicht von TSV Eppstein)
 #   teams    - Liste der beteiligten eigenen Mannschaften, z. B. ["Team 2"]
-#   link_url - optional, Seite der Begegnung; fehlt er, verlinkt "Infos"
-#              die Badhub-Vereinsseite
+#   halle_id - nur bei Auswärtsspielen: Badhub-ID der Halle (hall.id der
+#              Begegnung). "Infos" verlinkt dann auf
+#              https://badhub.de/bvrp/halle/<halle_id>. Weglassen, wenn die
+#              Halle fehlt oder das Heimrecht getauscht wurde (dann kein Link).
+#              Heim- und Derbyspiele verlinken immer unsere Hallenseite.
 
 stand: 2026-12-14
 
@@ -53,6 +56,7 @@ spiele:
     gast: "Team 1"
     art: auswaerts
     teams: ["Team 1"]
+    halle_id: 641
 
   - datum: 2027-02-13
     zeit: "17:30"
@@ -67,6 +71,7 @@ spiele:
     gast: "Team 1"
     art: auswaerts
     teams: ["Team 1"]
+    halle_id: 642
 
   - datum: 2027-02-20
     zeit: "16:00"
@@ -95,6 +100,7 @@ spiele:
     gast: "Team 3"
     art: auswaerts
     teams: ["Team 3"]
+    halle_id: 639
 
   - datum: 2027-03-13
     zeit: "16:00"
@@ -109,6 +115,7 @@ spiele:
     gast: "Team 1"
     art: auswaerts
     teams: ["Team 1"]
+    halle_id: 654
 
   - datum: 2027-03-20
     zeit: "15:00"
@@ -116,6 +123,7 @@ spiele:
     gast: "Team 3"
     art: auswaerts
     teams: ["Team 3"]
+    halle_id: 638
 
   - datum: 2027-03-20
     zeit: "16:00"
@@ -123,6 +131,7 @@ spiele:
     gast: "Team 2"
     art: auswaerts
     teams: ["Team 2"]
+    halle_id: 641
 
   - datum: 2027-03-20
     zeit: "18:30"
