@@ -258,6 +258,13 @@ Website verzichtet bewusst auf Google und damit auf einen Cookie-Banner
   Mehrere Einträge sind möglich, werden dann untereinander in der
   Sidebar angezeigt. Ohne `images:`-Feld sieht die Post-Seite aus wie
   bisher (volle Breite, keine Sidebar).
+- **Alternativ Bilder im Fließtext** (z. B. bei langen Beiträgen mit
+  Kapiteln wie dem Jahresrückblick): statt `images:` direkt im Text vor
+  den passenden Absatz ein
+  `<figure class="figure-float rechts"><img src="/assets/..." alt="..." width="..." height="..." loading="lazy"><figcaption>...</figcaption></figure>`
+  setzen (`rechts` oder `links`, gern abwechselnd; Zusatzklasse `schmal`
+  für Hochformat). Das Bild steht neben dem Text, auf Mobile darüber; die nächste `##`-Überschrift
+  beginnt automatisch unter dem Bild. Beides nicht mischen.
 - Inhalt: normaler Markdown-Text (`**fett**` etc. funktioniert). Für
   externe Links im Post-Text **kein** Markdown-`[Text](url)` verwenden,
   sondern rohes HTML mit `target="_blank" rel="noopener"` – Markdown-Links

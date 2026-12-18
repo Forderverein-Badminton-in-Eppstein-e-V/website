@@ -682,6 +682,19 @@ button:focus-visible {
   box-shadow: 0 10px 28px rgba(25, 60, 112, 0.18);
 }
 
+/* Schmalere Variante für Hochformat-Bilder im Fließtext */
+.figure-float.schmal {
+  max-width: 200px;
+}
+
+/* In News-Beiträgen: Zwischenüberschriften beginnen unter einem
+   Fließtext-Bild des vorigen Abschnitts, damit Bild und Kapitel
+   zusammenbleiben */
+.post-text h2,
+.post-text .figure-float {
+  clear: both;
+}
+
 .figure-float img {
   width: 100%;
   display: block;
@@ -695,6 +708,7 @@ button:focus-visible {
 
 @media (max-width: 600px) {
   .figure-float,
+  .figure-float.links,
   .figure-float.breit {
     float: none;
     max-width: 100%;

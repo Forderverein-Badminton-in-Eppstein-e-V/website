@@ -3,7 +3,7 @@ layout: default
 ---
 <div class="container page-body">
     <div{% if page.images %} class="layout"{% endif %}>
-        <div style="max-width: 74ch;">
+        <div class="post-text" style="max-width: 74ch;">
             <p class="post-meta">
                 Veröffentlicht am {{ page.date | date: "%d.%m.%Y" }}{% if page.author %} von {{ page.author }}{% endif %}
             </p>
