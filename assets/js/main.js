@@ -182,6 +182,33 @@ function initLightbox() {
   });
 }
 
+/**
+ * News-Vorschau auf der Startseite (aktuelles.html): der Pfeil in der
+ * Datumszeile klappt einen kurzen Anreißer auf. Der Text steht schon im
+ * HTML, hier wird nur die Klasse ist-offen gesetzt. Ohne JS bleibt der
+ * Pfeil versteckt und die Karte ist ein reiner Link.
+ */
+function initNewsTeaserVorschau() {
+  document.querySelectorAll(".news-teaser-toggle").forEach((button) => {
+    const karte = button.closest(".news-teaser-karte");
+    const weiter = karte?.querySelector(".news-teaser-weiter");
+    if (!karte) return;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const isOpen = karte.classList.toggle("ist-offen");
+      button.setAttribute("aria-expanded", String(isOpen));
+      button.setAttribute(
+        "aria-label",
+        button.getAttribute("aria-label").replace(
+          isOpen ? "Vorschau anzeigen" : "Vorschau ausblenden",
+          isOpen ? "Vorschau ausblenden" : "Vorschau anzeigen"
+        )
+      );
+      if (weiter) weiter.tabIndex = isOpen ? 0 : -1;
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initNavToggle();
   initSubmenuToggles();
@@ -189,4 +216,5 @@ document.addEventListener("DOMContentLoaded", () => {
   setFooterYear();
   initGalleryPagination();
   initLightbox();
+  initNewsTeaserVorschau();
 });

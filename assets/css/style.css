@@ -1429,7 +1429,10 @@ button:focus-visible {
   color: var(--court-dark);
 }
 
-/* News-Teaser: weiße Karten auf dem cremefarbenen Streifen, ganze Karte ist der Link */
+/* News-Teaser: weiße Karten auf dem cremefarbenen Streifen. Titel + Datum
+   sind der Link zum Bericht, rechts in der Datumszeile sitzt ein Pfeil zum
+   Aufklappen einer kurzen Vorschau (aktuelles.html, initNewsTeaserVorschau
+   in main.js). Zugeklappt ist die Karte genauso hoch wie ohne Pfeil. */
 .news-teaser {
   list-style: none;
   margin: 0;
@@ -1439,21 +1442,38 @@ button:focus-visible {
   gap: 0.8rem;
 }
 
-a.news-teaser-karte {
-  display: block;
+.news-teaser-karte {
   background: var(--paper);
   border-radius: 6px;
-  padding: 0.9rem 1.3rem;
-  color: var(--ink);
   border-left: 4px solid transparent;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-a.news-teaser-karte:hover,
-a.news-teaser-karte:focus-visible {
+.news-teaser-karte:hover,
+.news-teaser-karte:focus-within,
+.news-teaser-karte.ist-offen {
   border-left-color: var(--accent);
   box-shadow: 0 3px 12px rgba(25, 60, 112, 0.1);
+}
+
+.news-teaser-kopf {
+  position: relative;
+}
+
+a.news-teaser-link {
+  display: block;
+  padding: 0.9rem 1.3rem;
   color: var(--ink);
+}
+
+a.news-teaser-link:hover,
+a.news-teaser-link:focus-visible {
+  color: var(--ink);
+}
+
+a.news-teaser-link:hover .news-teaser-titel {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .news-teaser-titel {
@@ -1471,8 +1491,88 @@ a.news-teaser-karte:focus-visible {
   color: var(--ink-soft);
 }
 
+/* Absolut positioniert, damit der Pfeil keinen Platz im Fluss braucht.
+   Mitte liegt auf Höhe der Datumszeile. */
+.news-teaser-toggle {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.45rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--court);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.news-teaser-toggle[hidden] {
+  display: none;
+}
+
+.news-teaser-toggle:hover,
+.news-teaser-toggle:focus-visible {
+  background: var(--line);
+}
+
+.news-teaser-toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.news-teaser-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Eingeklappt per grid-template-rows 0fr: Text bleibt im HTML, nimmt aber
+   keinen Platz ein. */
+.news-teaser-vorschau {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.news-teaser-karte.ist-offen .news-teaser-vorschau {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.25s ease, visibility 0s;
+}
+
+.news-teaser-vorschau-innen {
+  overflow: hidden;
+  min-height: 0;
+  padding: 0 1.3rem;
+}
+
+.news-teaser-karte.ist-offen .news-teaser-vorschau-innen {
+  padding-bottom: 1rem;
+}
+
+.news-teaser-vorschau p {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+a.news-teaser-weiter {
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  a.news-teaser-karte {
+  .news-teaser-karte,
+  .news-teaser-toggle,
+  .news-teaser-toggle svg,
+  .news-teaser-vorschau,
+  .news-teaser-karte.ist-offen .news-teaser-vorschau {
     transition: none;
   }
 }

@@ -26,11 +26,28 @@
       </div>
       <ul class="news-teaser">
         {% for post in neueste_news %}
-        <li>
-          <a class="news-teaser-karte" href="{{ post.url }}">
-            <span class="news-teaser-titel">{{ post.title }}</span>
-            <span class="news-teaser-datum">{{ post.date | date: "%d.%m.%Y" }}</span>
-          </a>
+        {% comment %}
+          Vorschau (ca. 45 Wörter) steht fertig im HTML und ist nur per CSS
+          eingeklappt. Der Pfeil sitzt rechts in der Datumszeile, damit die
+          Karte zugeklappt keine Zeile höher wird. Ohne JavaScript bleibt
+          der Pfeil versteckt (hidden), siehe initNewsTeaserVorschau().
+        {% endcomment %}
+        <li class="news-teaser-karte">
+          <div class="news-teaser-kopf">
+            <a class="news-teaser-link" href="{{ post.url }}">
+              <span class="news-teaser-titel">{{ post.title }}</span>
+              <span class="news-teaser-datum">{{ post.date | date: "%d.%m.%Y" }}</span>
+            </a>
+            <button class="news-teaser-toggle" type="button" aria-expanded="false" aria-controls="news-vorschau-{{ forloop.index }}" aria-label="Vorschau anzeigen: {{ post.title | escape }}" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="news-teaser-vorschau" id="news-vorschau-{{ forloop.index }}">
+            <div class="news-teaser-vorschau-innen">
+              <p>{{ post.content | strip_html | strip_newlines | truncatewords: 45, " …" }}</p>
+              <a class="news-teaser-weiter" href="{{ post.url }}" tabindex="-1">Weiterlesen</a>
+            </div>
+          </div>
         </li>
         {% endfor %}
       </ul>
