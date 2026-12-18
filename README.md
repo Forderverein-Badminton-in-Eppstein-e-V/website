@@ -26,6 +26,8 @@ automatisch von GitHub aus den Quelldateien zu fertigem HTML gebaut (siehe
 ├── kontakt.html                ← Kontaktformular (Formspree)
 ├── 404.html                    ← eigene Fehlerseite im Vereinsdesign
 ├── CNAME                       ← Custom-Domain-Konfiguration für GitHub Pages
+├── <schlüssel>.txt             ← IndexNow-Schlüssel für Bing (siehe SEO)
+├── .github/workflows/indexnow.yml ← meldet geänderte Seiten an IndexNow
 ├── _layouts/
 │   ├── default.html            ← gemeinsames HTML-Grundgerüst (Kopf, Header, Hero, Footer, Script)
 │   └── post.html               ← Layout für einzelne News-Post-Seiten
@@ -452,6 +454,28 @@ nutzbar):
 `url` + `baseurl` in `_config.yml` sind auf die aktuelle Domain gesetzt;
 bei Domain-Wechsel hier anpassen (bei eigener Domain an der Wurzel immer
 `baseurl: ""`, nicht `"/"`).
+
+### IndexNow (Bing)
+
+Bing nimmt neue und geänderte Seiten am schnellsten über
+[IndexNow](https://www.indexnow.org/) auf. Dafür gibt es zwei Teile:
+
+- **Schlüsseldatei** `a9b5289dcc7bf0dd16c7fb3bfdcd6fa9.txt` im Repo-Root.
+  Inhalt ist nur der Schlüssel selbst. Die Datei muss live unter
+  `https://tsv-eppstein-badminton.de/<schlüssel>.txt` erreichbar bleiben,
+  also nicht löschen oder umbenennen. Der Schlüssel ist nicht geheim.
+- **GitHub Action** `.github/workflows/indexnow.yml`. Sie läuft nach
+  jedem Push auf `main`, wartet auf den fertigen GitHub-Pages-Build und
+  meldet dann die betroffenen URLs an `api.indexnow.org`. Neue oder
+  geänderte News-Posts melden zusätzlich Startseite und `news.html`,
+  Änderungen an `_layouts/`, `_includes/`, `_config.yml` oder an
+  nicht eigens zugeordneten `_data/`-Dateien melden alle URLs der
+  Sitemap. Reine Asset-Änderungen melden nichts. Manuell gestartet
+  (Actions, IndexNow, Run workflow) meldet sie alle URLs der Sitemap.
+
+Neue Seiten oder `_data/`-Dateien, die nur auf bestimmten Seiten
+erscheinen, bei Bedarf im `case`-Block der Action ergänzen. Wird der
+Schlüssel gewechselt, Datei und `KEY` in der Action gemeinsam ändern.
 
 ### Canonical-/Duplicate-Content-Fix (`_config.yml` → `defaults`)
 

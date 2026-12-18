@@ -8,7 +8,8 @@ function setActiveNavItem() {
 
   document.querySelectorAll(".main-nav > ul > li").forEach((item) => {
     const topLink = item.querySelector(":scope > a");
-    const topPath = topLink?.getAttribute("href")?.split("/").pop();
+    // "/" (Startseite) zählt wie "index.html", siehe currentPath oben.
+    const topPath = topLink?.getAttribute("href")?.split("/").pop() || "index.html";
 
     const isDirectMatch = topPath === currentPath;
 

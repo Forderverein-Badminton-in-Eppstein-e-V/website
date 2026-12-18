@@ -6,8 +6,9 @@
 # Felder pro Eintrag:
 #   label       - sichtbarer Text
 #   url         - Linkziel. Innerhalb der Seite: root-relativer Pfad mit
-#                 führendem Slash (z. B. "/index.html"), da die Seite an
-#                 der Domain-Wurzel läuft.
+#                 führendem Slash (z. B. "/kontakt.html"), da die Seite an
+#                 der Domain-Wurzel läuft. Die Startseite ist "/"
+#                 (kanonische URL), nicht "/index.html".
 #   submenu     - optional: Liste weiterer Einträge (Dropdown UND
 #                 gleichzeitig Datenquelle für die Karten-Übersichten auf
 #                 spielbetrieb.html/galerie.html - Duplikation vermeiden)
@@ -22,7 +23,7 @@
 #                 (target="_blank" rel="noopener")
 
 - label: "Startseite"
-  url: "/index.html"
+  url: "/"
 
 - label: "Über uns"
   url: "/ueber-uns.html"
@@ -35,7 +36,7 @@
       description: "Kurz erklärt: Ursprung, Regeln und Zählweise des Sports."
     - label: "Häufige Fragen"
       url: "/ueber-uns-faq.html"
-      description: "Antworten auf die häufigsten Fragen von Neueinsteiger:innen."
+      description: "Antworten auf die häufigsten Fragen von Neueinsteigern."
     - label: "Kontakt"
       url: "/kontakt.html"
       description: "Formular oder E-Mail – wir freuen uns, von dir zu hören."

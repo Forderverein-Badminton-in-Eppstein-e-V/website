@@ -1,0 +1,113 @@
+# Meldet nach jedem Push auf main die geänderten Seiten per IndexNow an
+# Bing (und andere IndexNow-Suchmaschinen). Details: README, Abschnitt
+# "IndexNow". Manuell starten (Actions > IndexNow > Run workflow) meldet
+# alle URLs aus der sitemap.xml.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+env:
+  SITE: https://tsv-eppstein-badminton.de
+  HOST: tsv-eppstein-badminton.de
+  # Muss zur Schlüsseldatei im Repo-Root passen (<KEY>.txt mit dem
+  # Schlüssel als einzigem Inhalt).
+  KEY: a9b5289dcc7bf0dd16c7fb3bfdcd6fa9
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Auf fertigen GitHub-Pages-Build warten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            read -r commit status < <(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" \
+              --jq '"\(.commit) \(.status)"' 2>/dev/null || echo "? ?")
+            echo "Versuch $i: Build $commit Status $status"
+            if [ "$commit" = "$GITHUB_SHA" ] && [ "$status" = "built" ]; then
+              sleep 30   # CDN kurz nachziehen lassen
+              exit 0
+            fi
+            if [ "$commit" = "$GITHUB_SHA" ] && [ "$status" = "errored" ]; then
+              echo "Pages-Build fehlgeschlagen, nichts gemeldet."; exit 1
+            fi
+            sleep 15
+          done
+          echo "Kein passender Build gefunden, melde trotzdem."
+
+      - name: Geänderte URLs ermitteln und melden
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          curl -fsS "$SITE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' \
+            | sed 's#</\?loc>##g' > sitemap_urls.txt
+          echo "$(wc -l < sitemap_urls.txt) URLs in der Sitemap"
+
+          all=false
+          : > urls.txt
+          if [ "$EVENT" != "push" ] || [ -z "${BEFORE:-}" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            all=true
+          else
+            while IFS= read -r f; do
+              case "$f" in
+                _posts/*)
+                  b=$(basename "$f"); b=${b%.*}
+                  y=${b:0:4}; m=${b:5:2}; d=${b:8:2}; slug=${b:11}
+                  echo "$SITE/$y/$m/$d/$slug.html" >> urls.txt
+                  echo "$SITE/" >> urls.txt
+                  echo "$SITE/news.html" >> urls.txt ;;
+                _data/spiele.yml|_data/ankuendigungen.yml) echo "$SITE/" >> urls.txt ;;
+                _data/gallery.yml) grep '/galerie' sitemap_urls.txt >> urls.txt || true ;;
+                _data/mannschaften.yml) echo "$SITE/spielbetrieb-mannschaften.html" >> urls.txt ;;
+                _data/sponsoren.yml) echo "$SITE/sponsoren.html" >> urls.txt ;;
+                _layouts/*|_includes/*|_data/*|_config.yml) all=true ;;
+                index.html) echo "$SITE/" >> urls.txt ;;
+                404.html) ;;
+                */*) ;;   # Assets, Workflows usw.
+                *.html) echo "$SITE/$f" >> urls.txt ;;
+              esac
+            done < <(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+          fi
+
+          if [ "$all" = true ]; then
+            cp sitemap_urls.txt urls.txt
+          else
+            # Nur URLs melden, die es laut Sitemap gibt (gelöschte Seiten
+            # erkennt Bing beim nächsten Crawl am 404).
+            sort -u urls.txt | grep -Fxf sitemap_urls.txt > urls_ok.txt || true
+            mv urls_ok.txt urls.txt
+          fi
+
+          if [ ! -s urls.txt ]; then
+            echo "Keine relevanten Seiten geändert, nichts zu melden."; exit 0
+          fi
+          echo "Melde folgende URLs:"; cat urls.txt
+
+          jq -n --arg host "$HOST" --arg key "$KEY" \
+            --arg loc "$SITE/$KEY.txt" --rawfile urls urls.txt \
+            '{host:$host, key:$key, keyLocation:$loc,
+              urlList: ($urls | split("\n") | map(select(length>0)))}' > payload.json
+
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data @payload.json https://api.indexnow.org/indexnow)
+          echo "IndexNow-Antwort: HTTP $code"; cat resp.txt || true
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
