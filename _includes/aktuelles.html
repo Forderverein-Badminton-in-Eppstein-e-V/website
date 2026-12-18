@@ -44,7 +44,7 @@
           </div>
           <div class="news-teaser-vorschau" id="news-vorschau-{{ forloop.index }}">
             <div class="news-teaser-vorschau-innen">
-              <p>{{ post.content | strip_html | strip_newlines | truncatewords: 45, " …" }}</p>
+              <p>{{ post.content | strip_html | normalize_whitespace | truncatewords: 45, " …" }}</p>
               <a class="news-teaser-weiter" href="{{ post.url }}" tabindex="-1">Weiterlesen</a>
             </div>
           </div>
